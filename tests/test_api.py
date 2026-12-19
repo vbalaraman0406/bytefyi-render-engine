@@ -95,3 +95,36 @@ def test_html_to_image_endpoint():
     assert png_resp.headers["content-type"] == "image/png"
     assert png_resp.content[:8] == b"\x89PNG\r\n\x1a\n"
 
+
+def test_cyber_single_reel_render():
+    payload = {
+        "source": {
+            "mode": "cyber_single_reel",
+            "hookText": "UPDATE CHROME RIGHT NOW",
+            "fixBadge": "FIX: UPDATE TO CHROME 132",
+            "spokenScript": "If you use Chrome, update it today before attackers exploit this zero-day flaw.",
+            "wordTimings": [
+                {"word": "If", "start": 0.05, "end": 0.25},
+                {"word": "you", "start": 0.26, "end": 0.45},
+                {"word": "use", "start": 0.46, "end": 0.70},
+                {"word": "Chrome,", "start": 0.71, "end": 1.15},
+                {"word": "update", "start": 1.20, "end": 1.65},
+                {"word": "it", "start": 1.66, "end": 1.85},
+                {"word": "today.", "start": 1.86, "end": 2.40},
+            ],
+            "totalAudioDuration": 3.0,
+            "video_urls": [],
+        }
+    }
+    resp = client.post("/v1/renders", json=payload)
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["status"] == "succeeded"
+    assert data["width"] == 1080
+    assert data["height"] == 1920
+    assert data["duration"] == 3.0
+    mp4_resp = client.get(f"/renders/{data['id']}.mp4")
+    assert mp4_resp.status_code == 200
+    assert len(mp4_resp.content) > 10000
+
+

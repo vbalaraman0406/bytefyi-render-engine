@@ -2,13 +2,47 @@
   "id": "h4TSSIs1oARVEuM3",
   "name": "AI Stock Advisor V3 \u2013 10 Stock Video (Neon Cyber) - Manus",
   "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "86d7a9ac-1666-499a-adfd-baea6b467a45",
+    "liveVersionId": "86d7a9ac-1666-499a-adfd-baea6b467a45",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "26e89cef-7574-48a2-8961-b94180d63529",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "3451187f-f054-4036-82bc-4750a0fd003d",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "4059da91-be24-4835-8861-265fa3ebcd73",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "a67c4c2d-7bbf-4910-9efd-b4d49b2b6473",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "bf42d5fa-4995-4a92-8795-4c4034eec7ba",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
   "isArchived": false,
-  "versionId": "0835a84d-95ed-48df-9f97-0d29db2fc7b6",
-  "activeVersionId": "0835a84d-95ed-48df-9f97-0d29db2fc7b6",
+  "versionId": "86d7a9ac-1666-499a-adfd-baea6b467a45",
+  "activeVersionId": "86d7a9ac-1666-499a-adfd-baea6b467a45",
   "triggerCount": 1,
   "nodeCount": 39,
   "createdAt": "2025-12-19T19:17:33.757Z",
-  "updatedAt": "2026-11-06T21:40:23.006Z",
+  "updatedAt": "2026-12-19T19:52:10.527Z",
   "settings": {
     "executionOrder": "v1",
     "saveDataErrorExecution": "all",
@@ -316,11 +350,6 @@
             "node": "Upload to YouTube Shorts",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "IG Create",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -501,7 +530,7 @@
     },
     {
       "parameters": {
-        "url": "=https://api.polygon.io/v1/marketstatus/now?apiKey=<REDACTED_API_KEY>",
+        "url": "=https://api.polygon.io/v1/marketstatus/now?apiKey=qkyptdhDwOcbdv29hQj1j3iArXROLIXI",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -587,7 +616,7 @@
     },
     {
       "parameters": {
-        "url": "=https://api.polygon.io/v2/aggs/grouped/locale/us/market/stocks/{{$json.tradingDate}}?adjusted=true&apiKey=<REDACTED_API_KEY>",
+        "url": "=https://api.polygon.io/v2/aggs/grouped/locale/us/market/stocks/{{$json.tradingDate}}?adjusted=true&apiKey=qkyptdhDwOcbdv29hQj1j3iArXROLIXI",
         "options": {}
       },
       "name": "Fetch Grouped Daily Data",
@@ -614,7 +643,7 @@
     },
     {
       "parameters": {
-        "url": "=https://api.polygon.io/v2/snapshot/locale/us/markets/stocks/tickers/{{ $json.ticker }}?apiKey=<REDACTED_API_KEY>",
+        "url": "=https://api.polygon.io/v2/snapshot/locale/us/markets/stocks/tickers/{{ $json.ticker }}?apiKey=qkyptdhDwOcbdv29hQj1j3iArXROLIXI",
         "options": {}
       },
       "id": "c063c760-0b39-437f-9fb0-3cc77518b664",
@@ -893,7 +922,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -936,7 +965,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },

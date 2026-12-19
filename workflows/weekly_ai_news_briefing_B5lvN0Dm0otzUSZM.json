@@ -2,13 +2,57 @@
   "id": "B5lvN0Dm0otzUSZM",
   "name": "Weekly AI News Briefing - NYT Style",
   "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "0cb0247b-f17d-4c25-9b07-27928de16451",
+    "liveVersionId": "0cb0247b-f17d-4c25-9b07-27928de16451",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "2ae9bce0-04c6-4fe4-aefa-21c969c1ace9",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "a4453ed5-3a4e-4e50-8eec-7ed46a97b001",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "b2f70255-cd46-4ccf-86ab-20be16d82656",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "cc9b746a-82bb-452b-bbca-5f4fdd41f5a8",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "dc826ce3-8821-4f81-a9a7-85113c0726c8",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "f176e4b7-f14b-4820-9375-1374bdee75a5",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "fda66567-8bd0-4acc-a47d-38016c23413e",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
   "isArchived": false,
-  "versionId": "6ce7a692-9b86-47f3-be3e-73bcbd6b0e8b",
-  "activeVersionId": "6ce7a692-9b86-47f3-be3e-73bcbd6b0e8b",
+  "versionId": "0cb0247b-f17d-4c25-9b07-27928de16451",
+  "activeVersionId": "0cb0247b-f17d-4c25-9b07-27928de16451",
   "triggerCount": 1,
   "nodeCount": 34,
   "createdAt": "2026-10-02T02:14:41.363Z",
-  "updatedAt": "2026-11-07T00:26:54.290Z",
+  "updatedAt": "2026-12-19T19:52:12.554Z",
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": true
@@ -449,11 +493,6 @@
             "node": "Upload to YouTube Short",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Instagram Create Media Container",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -803,7 +842,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -850,7 +889,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },

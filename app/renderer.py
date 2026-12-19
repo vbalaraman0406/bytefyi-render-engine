@@ -771,6 +771,14 @@ def render_timeline_payload_to_mp4(
             output_mp4_path,
         )
 
+    if payload.get("mode") == "keeps_story_commercial" or (
+        isinstance(source_obj, dict) and source_obj.get("mode") == "keeps_story_commercial"
+    ):
+        return _render_keeps_story_commercial_to_mp4(
+            source_obj if isinstance(source_obj, dict) and source_obj.get("mode") == "keeps_story_commercial" else payload,
+            output_mp4_path,
+        )
+
     if payload.get("mode") == "keeps_editorial" or (
         isinstance(source_obj, dict) and source_obj.get("mode") == "keeps_editorial"
     ):
@@ -784,6 +792,14 @@ def render_timeline_payload_to_mp4(
     ):
         return _render_daily_life_masterclass_to_mp4(
             source_obj if isinstance(source_obj, dict) and source_obj.get("mode") == "daily_life_masterclass" else payload,
+            output_mp4_path,
+        )
+
+    if payload.get("mode") == "cyber_single_reel" or (
+        isinstance(source_obj, dict) and source_obj.get("mode") == "cyber_single_reel"
+    ):
+        return _render_cyber_single_reel_to_mp4(
+            source_obj if isinstance(source_obj, dict) and source_obj.get("mode") == "cyber_single_reel" else payload,
             output_mp4_path,
         )
 
@@ -2881,6 +2897,1054 @@ def _render_keeps_editorial_to_mp4(payload: Dict[str, Any], output_mp4_path: str
         "height": H,
         "frame_rate": fps,
         "duration": total_dur,
+        "file_size": os.path.getsize(output_mp4_path),
+        "render_time_seconds": round(time.time() - t0, 2),
+    }
+
+
+def _render_keeps_story_commercial_to_mp4(payload: Dict[str, Any], output_mp4_path: str) -> Dict[str, Any]:
+    """
+    Render a professional 6-scene, story-driven Keeps App commercial (1080x1920, 30fps):
+      - Persistent Keeps App icon + brand header from 0.0s across all 6 scenes
+      - App-first storytelling: Scene 1 (Story Hook + Immediate Keeps Reveal) ->
+        Scene 2 (Live Keeps Scanner iPhone UI) -> Scene 3 (Populated Keeps Dashboard UI) ->
+        Scene 4 (Keeps Push Alert & Story Payoff) -> Scene 5 (4-Benefit Bento Grid) ->
+        Scene 6 (Google Play & Apple App Store Search + Download Guide)
+      - Subtle Ken Burns motion + 0.35s smooth crossfades
+      - Broadcast ElevenLabs voiceover + whisper-light commercial BGM with 6:1 sidechain ducking
+    """
+    import base64
+    import html as html_lib
+    import shutil
+
+    t0 = time.time()
+    W, H, fps = 1080, 1920, 30
+
+    def esc(val: Any, fallback: str = "") -> str:
+        s = str(val if val is not None else fallback).strip()
+        return html_lib.escape(s or fallback)
+
+    icon_path = os.path.join(os.path.dirname(__file__), "keeps_icon.png")
+    app_icon_b64 = ""
+    if os.path.exists(icon_path):
+        with open(icon_path, "rb") as f:
+            app_icon_b64 = "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
+
+    st = payload.get("story") or {}
+    char_name = esc(st.get("characterName"), "Maya")
+    hook_top = esc(st.get("hookTop"), f"Meet {char_name}.")
+    hook_line2 = esc(st.get("hookLine2"), "She Almost Threw Away")
+    hook_highlight = esc(st.get("hookHighlight"), "$70.")
+    hook_subhead = esc(
+        st.get("hookSubhead"),
+        "Most receipts end up crumpled in a bag. Here is how the Keeps App turned one receipt into cash back.",
+    )
+    before_result = esc(st.get("beforeResult"), "Missed price drops & expired returns")
+    after_result = esc(st.get("afterResult"), "Saved $70 back to her card")
+    store_name = esc(st.get("storeName"), "BEST BUY")
+    item_name = esc(st.get("itemName"), "Sony WH-1000XM5")
+    paid_price = esc(st.get("paidPrice"), "$349.99")
+    new_price = esc(st.get("newPrice"), "$279.99")
+    saved_amount = esc(st.get("savedAmount"), "$70.00")
+    return_window = esc(st.get("returnWindow"), "30 days")
+
+    alert_title = esc(st.get("alertTitle"), "5 Days Later:")
+    alert_highlight = esc(st.get("alertHighlight"), "Keeps Pinged Her Phone!")
+    alert_subhead = esc(st.get("alertSubhead"), "Her item went on sale — before her return window closed.")
+    notif_type = esc(st.get("notifType"), "Price Drop Alert")
+    notif_headline = esc(st.get("notifHeadline"), f"{item_name} dropped {saved_amount}!")
+    notif_body = esc(st.get("notifBody"), "Tap to open your saved receipt & claim your price adjustment.")
+    payoff_badge = esc(st.get("payoffBadge"), "✓ REFUND CLAIMED")
+    payoff_banner = esc(
+        st.get("payoffBanner"),
+        f"💰 +{saved_amount} Back on {char_name}'s Card — Without Returning Anything!",
+    )
+
+    raw_lines = payload.get("sceneLines") or [
+        f"Meet {char_name}. After buying new headphones, she almost tossed the paper receipt — until she scanned it with the Keeps App.",
+        "She opened the Keeps App and snapped one quick photo. In two seconds, Keeps saved the receipt, return deadline, and warranty.",
+        f"While {char_name} went about her week, Keeps tracked her return countdown and monitored prices automatically in the background.",
+        f"Five days later, Keeps sent an instant alert. {char_name} showed her saved receipt in the app and got {saved_amount} refunded back to her card.",
+        "Receipts, warranties, return countdowns, and price-drop alerts — all inside one private app with no bank login required.",
+        "Stop letting receipts cost you money. Search Keeps Receipt Scanner on Google Play or the App Store and try it free today.",
+    ]
+    scene_lines = [esc(x) for x in raw_lines[:6]]
+    while len(scene_lines) < 6:
+        scene_lines.append("Protect every purchase with the Keeps App — free on Google Play & the App Store.")
+
+    raw_durs = payload.get("videoDurations") or [6.5, 7.0, 6.5, 7.0, 6.5, 6.5]
+    seg_durations = [max(4.0, float(d)) for d in raw_durs[:6]]
+    while len(seg_durations) < 6:
+        seg_durations.append(6.5)
+    total_dur = float(payload.get("totalAudioDuration") or sum(seg_durations))
+    audio_url = str(payload.get("audio_url") or "")
+
+    def brand_header(step_num: int, step_label: str) -> str:
+        pct = int(round((step_num / 6.0) * 100))
+        return f"""
+  <div style="position:relative;z-index:5;width:940px;margin-bottom:34px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:16px;background:rgba(255,255,255,0.09);border:1.5px solid rgba(255,255,255,0.18);border-radius:26px;padding:10px 24px 10px 12px;">
+        <img src="{app_icon_b64}" style="width:52px;height:52px;border-radius:14px;box-shadow:0 6px 16px rgba(124,111,249,0.45);" />
+        <div>
+          <div style="font-size:25px;font-weight:900;color:#FFFFFF;line-height:1.05;letter-spacing:-0.3px;">Keeps App</div>
+          <div style="font-size:15px;font-weight:700;color:#C4B5FD;letter-spacing:0.3px;">AI Receipt &amp; Refund Tracker</div>
+        </div>
+      </div>
+      <div style="background:rgba(124,111,249,0.22);border:1.5px solid #8B5CF6;border-radius:24px;padding:12px 24px;">
+        <span style="font-size:20px;font-weight:800;color:#E9D5FF;letter-spacing:1.1px;">0{step_num} • {esc(step_label)}</span>
+      </div>
+    </div>
+    <div style="width:100%;height:6px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden;">
+      <div style="width:{pct}%;height:100%;background:linear-gradient(90deg, #7C6FF9 0%, #10B981 100%);border-radius:4px;"></div>
+    </div>
+  </div>"""
+
+    def subtitle_pill(caption_text: str) -> str:
+        return f"""
+  <div style="position:relative;z-index:5;width:940px;margin-top:auto;background:rgba(15,23,42,0.84);border:1.5px solid rgba(167,139,250,0.35);border-radius:28px;padding:24px 34px;box-shadow:0 16px 40px rgba(0,0,0,0.4);">
+    <div style="font-size:26px;font-weight:700;color:#F8FAFC;line-height:1.35;text-align:center;">{caption_text}</div>
+  </div>"""
+
+    s1_html = f"""
+<div style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 28%, #2E1B69 0%, #130B2E 52%, #090517 100%);display:flex;flex-direction:column;align-items:center;padding:110px 70px 210px 70px;position:relative;">
+  <div style="position:absolute;top:420px;width:820px;height:820px;background:radial-gradient(circle, rgba(124,111,249,0.28) 0%, transparent 70%);z-index:0;"></div>
+  {brand_header(1, "THE STORY")}
+  <div style="position:relative;z-index:2;width:940px;text-align:center;">
+    <div style="display:inline-block;background:rgba(16,185,129,0.18);border:1.5px solid #10B981;border-radius:40px;padding:10px 28px;margin-bottom:24px;">
+      <span style="font-size:22px;font-weight:800;color:#6EE7B7;letter-spacing:1.2px;">REAL SHOPPER STORY • POWERED BY KEEPS</span>
+    </div>
+    <h1 style="font-size:72px;font-weight:900;color:#FFFFFF;line-height:1.08;letter-spacing:-1.5px;">
+      {hook_top}<br/>{hook_line2} <span style="color:#34D399;">{hook_highlight}</span>
+    </h1>
+    <p style="font-size:30px;font-weight:500;color:#CBD5E1;line-height:1.38;margin-top:22px;padding:0 24px;">
+      {hook_subhead}
+    </p>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;margin-top:46px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+    <div style="width:390px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(244,63,94,0.45);border-radius:34px;padding:34px 28px;text-align:center;">
+      <div style="font-size:18px;font-weight:800;color:#FDA4AF;letter-spacing:1.2px;margin-bottom:16px;">WITHOUT KEEPS</div>
+      <div style="background:#FFFBEB;border-radius:20px;padding:26px 22px;color:#334155;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,0.4);transform:rotate(-2deg);">
+        <div style="font-size:20px;font-weight:900;color:#0F172A;border-bottom:2px dashed #CBD5E1;padding-bottom:10px;margin-bottom:12px;">STORE RECEIPT</div>
+        <div style="font-size:19px;font-weight:700;display:flex;justify-content:space-between;"><span>{item_name[:18]}</span><span>{paid_price}</span></div>
+        <div style="font-size:17px;color:#94A3B8;margin-top:8px;">Return window: {return_window}</div>
+        <div style="font-size:17px;color:#EF4444;font-weight:800;margin-top:12px;">✗ Faded &amp; forgotten</div>
+      </div>
+      <div style="margin-top:22px;font-size:22px;font-weight:700;color:#FECDD3;">{before_result}</div>
+    </div>
+    <div style="width:76px;height:76px;border-radius:38px;background:linear-gradient(135deg,#7C6FF9,#10B981);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#FFFFFF;flex-shrink:0;box-shadow:0 12px 30px rgba(124,111,249,0.5);">→</div>
+    <div style="width:426px;background:linear-gradient(155deg, rgba(124,111,249,0.28) 0%, rgba(16,185,129,0.18) 100%);border:2.5px solid #8B5CF6;border-radius:34px;padding:34px 28px;text-align:center;box-shadow:0 24px 60px rgba(124,111,249,0.32);">
+      <div style="font-size:18px;font-weight:800;color:#6EE7B7;letter-spacing:1.2px;margin-bottom:16px;">WITH THE KEEPS APP</div>
+      <div style="background:#FFFFFF;border-radius:24px;padding:24px;text-align:left;box-shadow:0 16px 36px rgba(0,0,0,0.45);">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+          <img src="{app_icon_b64}" style="width:58px;height:58px;border-radius:15px;" />
+          <div>
+            <div style="font-size:23px;font-weight:900;color:#0F172A;">Keeps App</div>
+            <div style="font-size:16px;font-weight:700;color:#059669;">● Active Protection</div>
+          </div>
+        </div>
+        <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:16px;padding:14px 16px;margin-bottom:10px;font-size:19px;font-weight:800;color:#065F46;">✓ 2-Sec Receipt Vault</div>
+        <div style="background:#EEF2FF;border:1.5px solid #C7D2FE;border-radius:16px;padding:14px 16px;font-size:19px;font-weight:800;color:#3730A3;">✓ Auto Price &amp; Return Watch</div>
+      </div>
+      <div style="margin-top:20px;font-size:22px;font-weight:800;color:#FFFFFF;">{after_result}</div>
+    </div>
+  </div>
+  {subtitle_pill(scene_lines[0])}
+</div>"""
+
+    s2_html = f"""
+<div style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%, #2B1966 0%, #140B33 55%, #090517 100%);display:flex;flex-direction:column;align-items:center;padding:110px 70px 210px 70px;position:relative;">
+  <div style="position:absolute;top:520px;width:820px;height:820px;background:radial-gradient(circle, rgba(56,189,248,0.22) 0%, transparent 70%);z-index:0;"></div>
+  {brand_header(2, "STEP 1 • SNAP RECEIPT")}
+  <div style="position:relative;z-index:2;width:940px;text-align:center;">
+    <h1 style="font-size:66px;font-weight:900;color:#FFFFFF;line-height:1.08;letter-spacing:-1.2px;">
+      Snap Any Receipt in <span style="color:#38BDF8;">2 Seconds.</span>
+    </h1>
+    <p style="font-size:28px;font-weight:500;color:#CBD5E1;margin-top:14px;">
+      Keeps AI reads every detail automatically — no typing, no bank login.
+    </p>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;margin-top:38px;display:flex;align-items:center;gap:34px;">
+    <div style="width:490px;height:960px;background:#0F172A;border-radius:58px;border:12px solid #272244;box-shadow:0 32px 80px rgba(0,0,0,0.65), 0 0 0 2px rgba(167,139,250,0.35);overflow:hidden;display:flex;flex-direction:column;flex-shrink:0;">
+      <div style="background:linear-gradient(135deg, #7C6FF9 0%, #6355E8 100%);padding:20px 24px 18px 24px;color:#FFFFFF;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span style="font-size:19px;font-weight:700;">11:20</span>
+          <div style="width:124px;height:30px;background:#09090B;border-radius:16px;"></div>
+          <span style="font-size:17px;font-weight:700;">5G 100%</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="{app_icon_b64}" style="width:36px;height:36px;border-radius:9px;" />
+            <span style="font-size:26px;font-weight:900;">Keeps Scanner</span>
+          </div>
+          <span style="background:rgba(16,185,129,0.9);color:#022C22;font-size:14px;font-weight:900;padding:5px 12px;border-radius:12px;">AI ACTIVE</span>
+        </div>
+      </div>
+      <div style="flex:1;background:#111827;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+        <div style="width:360px;background:#FFFFFF;border-radius:18px;padding:24px;color:#0F172A;box-shadow:0 20px 50px rgba(0,0,0,0.5);position:relative;border:3px solid #38BDF8;">
+          <div style="position:absolute;left:-10px;right:-10px;top:175px;height:5px;background:#10B981;box-shadow:0 0 20px 6px rgba(16,185,129,0.75);border-radius:4px;"></div>
+          <div style="text-align:center;border-bottom:2px dashed #CBD5E1;padding-bottom:12px;margin-bottom:14px;">
+            <div style="font-size:24px;font-weight:900;letter-spacing:1px;">{store_name}</div>
+            <div style="font-size:15px;color:#64748B;margin-top:2px;">Receipt Digitized</div>
+          </div>
+          <div style="font-size:18px;font-weight:800;display:flex;justify-content:space-between;margin-bottom:10px;">
+            <span>{item_name[:20]}</span><span>{paid_price}</span>
+          </div>
+          <div style="font-size:16px;color:#64748B;display:flex;justify-content:space-between;margin-bottom:14px;">
+            <span>Return Window</span><span>{return_window}</span>
+          </div>
+          <div style="border-top:2px dashed #CBD5E1;padding-top:12px;font-size:21px;font-weight:900;display:flex;justify-content:space-between;">
+            <span>TOTAL</span><span>{paid_price}</span>
+          </div>
+          <div style="margin-top:16px;background:#ECFDF5;border:1.5px solid #10B981;border-radius:12px;padding:10px 12px;text-align:center;font-size:16px;font-weight:800;color:#047857;">
+            ✓ Extracted in 1.8 seconds
+          </div>
+        </div>
+        <div style="margin-top:30px;background:linear-gradient(90deg,#7C6FF9,#6355E8);color:#FFFFFF;font-size:22px;font-weight:900;padding:16px 40px;border-radius:36px;box-shadow:0 10px 28px rgba(124,111,249,0.5);">
+          📷 Receipt Saved to Vault
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px;">
+      <div style="background:rgba(255,255,255,0.08);border:1.5px solid rgba(56,189,248,0.5);border-radius:28px;padding:26px 28px;">
+        <div style="font-size:17px;font-weight:800;color:#38BDF8;letter-spacing:1px;">EXTRACTED #1</div>
+        <div style="font-size:28px;font-weight:900;color:#FFFFFF;margin-top:6px;">Store, Item &amp; Price</div>
+        <div style="font-size:21px;font-weight:500;color:#CBD5E1;margin-top:6px;line-height:1.35;">Saves a crisp digital copy before paper ink fades.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1.5px solid rgba(245,158,11,0.5);border-radius:28px;padding:26px 28px;">
+        <div style="font-size:17px;font-weight:800;color:#FBBF24;letter-spacing:1px;">EXTRACTED #2</div>
+        <div style="font-size:28px;font-weight:900;color:#FFFFFF;margin-top:6px;">Return Deadline</div>
+        <div style="font-size:21px;font-weight:500;color:#CBD5E1;margin-top:6px;line-height:1.35;">Automatically sets your 14-day or 30-day countdown.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1.5px solid rgba(16,185,129,0.5);border-radius:28px;padding:26px 28px;">
+        <div style="font-size:17px;font-weight:800;color:#34D399;letter-spacing:1px;">EXTRACTED #3</div>
+        <div style="font-size:28px;font-weight:900;color:#FFFFFF;margin-top:6px;">Warranty Vault</div>
+        <div style="font-size:21px;font-weight:500;color:#CBD5E1;margin-top:6px;line-height:1.35;">Locked safely on your phone — zero bank login needed.</div>
+      </div>
+    </div>
+  </div>
+  {subtitle_pill(scene_lines[1])}
+</div>"""
+
+    s3_html = f"""
+<div style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%, #311B6E 0%, #150B36 55%, #090517 100%);display:flex;flex-direction:column;align-items:center;padding:110px 70px 210px 70px;position:relative;">
+  <div style="position:absolute;top:520px;width:850px;height:850px;background:radial-gradient(circle, rgba(16,185,129,0.22) 0%, transparent 70%);z-index:0;"></div>
+  {brand_header(3, "STEP 2 • AUTO TRACKING")}
+  <div style="position:relative;z-index:2;width:940px;text-align:center;">
+    <h1 style="font-size:66px;font-weight:900;color:#FFFFFF;line-height:1.08;letter-spacing:-1.2px;">
+      Keeps Watches Prices <span style="color:#34D399;">While You Sleep.</span>
+    </h1>
+    <p style="font-size:28px;font-weight:500;color:#CBD5E1;margin-top:14px;">
+      One clean dashboard for all your receipts, return dates, and price checks.
+    </p>
+  </div>
+  <div style="position:relative;z-index:2;margin-top:34px;width:620px;height:985px;background:#F8FAFC;border-radius:60px;border:13px solid #1E1B2E;box-shadow:0 34px 90px rgba(0,0,0,0.65), 0 0 0 3px rgba(167,139,250,0.38);overflow:hidden;display:flex;flex-direction:column;">
+    <div style="background:linear-gradient(135deg, #7C6FF9 0%, #6355E8 100%);padding:18px 26px 20px 26px;color:#FFFFFF;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-size:20px;font-weight:700;">11:21</span>
+        <div style="width:140px;height:32px;background:#09090B;border-radius:18px;"></div>
+        <span style="font-size:18px;font-weight:700;">5G 100%</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="{app_icon_b64}" style="width:44px;height:44px;border-radius:12px;" />
+          <div>
+            <div style="font-size:32px;font-weight:900;line-height:1;">Keeps</div>
+            <div style="font-size:17px;opacity:0.92;margin-top:2px;">Dashboard • Local &amp; Private</div>
+          </div>
+        </div>
+        <span style="background:rgba(255,255,255,0.22);font-size:15px;font-weight:800;padding:7px 14px;border-radius:14px;">🟢 WATCHING</span>
+      </div>
+    </div>
+    <div style="margin:18px 22px 0 22px;background:#0F172A;border-radius:22px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:24px;">⚡</span>
+        <div>
+          <div style="font-size:19px;font-weight:800;color:#34D399;">24/7 Auto Price &amp; Return Watch</div>
+          <div style="font-size:15px;font-weight:600;color:#94A3B8;">Monitoring 12 receipts across 5 stores</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="background:linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);border-radius:26px;padding:22px;color:#FFFFFF;">
+        <div style="font-size:24px;margin-bottom:10px;">🧾</div>
+        <div style="font-size:50px;font-weight:900;line-height:1;">12</div>
+        <div style="font-size:19px;font-weight:600;opacity:0.92;margin-top:6px;">Total Receipts</div>
+      </div>
+      <div style="background:linear-gradient(135deg, #10B981 0%, #059669 100%);border-radius:26px;padding:22px;color:#FFFFFF;">
+        <div style="font-size:24px;margin-bottom:10px;">💵</div>
+        <div style="font-size:48px;font-weight:900;line-height:1;">$486</div>
+        <div style="font-size:19px;font-weight:600;opacity:0.92;margin-top:6px;">Returnable Value</div>
+      </div>
+      <div style="background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);border-radius:26px;padding:22px;color:#FFFFFF;">
+        <div style="font-size:24px;margin-bottom:10px;">⏰</div>
+        <div style="font-size:50px;font-weight:900;line-height:1;">2</div>
+        <div style="font-size:19px;font-weight:600;opacity:0.92;margin-top:6px;">Expiring Soon</div>
+      </div>
+      <div style="background:linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);border-radius:26px;padding:22px;color:#FFFFFF;">
+        <div style="font-size:19px;font-weight:800;margin-bottom:10px;">📊 Active Stores</div>
+        <div style="font-size:17px;font-weight:700;line-height:1.45;">
+          • {store_name.title()} ({paid_price})<br/>
+          • Target ($84)<br/>
+          • Costco ($53)
+        </div>
+      </div>
+    </div>
+    <div style="margin:0 22px 16px 22px;background:#FFFFFF;border-radius:22px;padding:16px 20px;border:2px solid #C7D2FE;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 20px rgba(15,23,42,0.06);">
+      <div>
+        <div style="font-size:20px;font-weight:900;color:#0F172A;">{item_name[:24]}</div>
+        <div style="font-size:16px;font-weight:600;color:#4F46E5;">Return window: {return_window} • Watching</div>
+      </div>
+      <span style="background:#EEF2FF;color:#4338CA;font-size:16px;font-weight:900;padding:8px 14px;border-radius:12px;">ACTIVE</span>
+    </div>
+    <div style="margin-top:auto;background:linear-gradient(135deg, #7C6FF9 0%, #6355E8 100%);padding:16px 40px;display:flex;justify-content:space-between;color:#FFFFFF;font-size:18px;font-weight:800;">
+      <span>🏠 Home</span>
+      <span style="opacity:0.8;">🧾 Receipt</span>
+      <span style="opacity:0.8;">📦 Items</span>
+    </div>
+  </div>
+  {subtitle_pill(scene_lines[2])}
+</div>"""
+
+    s4_html = f"""
+<div style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%, #113B3B 0%, #140B33 55%, #090517 100%);display:flex;flex-direction:column;align-items:center;padding:110px 70px 210px 70px;position:relative;">
+  <div style="position:absolute;top:460px;width:860px;height:740px;background:radial-gradient(circle, rgba(16,185,129,0.32) 0%, transparent 70%);z-index:0;"></div>
+  {brand_header(4, "STEP 3 • INSTANT ALERT")}
+  <div style="position:relative;z-index:2;width:940px;text-align:center;">
+    <h1 style="font-size:66px;font-weight:900;color:#FFFFFF;line-height:1.08;letter-spacing:-1.2px;">
+      {alert_title} <span style="color:#34D399;">{alert_highlight}</span>
+    </h1>
+    <p style="font-size:28px;font-weight:500;color:#CBD5E1;margin-top:14px;">
+      {alert_subhead}
+    </p>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;margin-top:46px;background:rgba(255,255,255,0.97);border-radius:38px;padding:34px 36px;box-shadow:0 30px 80px rgba(0,0,0,0.6), 0 0 0 4px rgba(16,185,129,0.55);display:flex;align-items:center;gap:26px;">
+    <img src="{app_icon_b64}" style="width:108px;height:108px;border-radius:26px;box-shadow:0 12px 28px rgba(124,111,249,0.45);flex-shrink:0;" />
+    <div style="flex:1;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:24px;font-weight:900;color:#4F46E5;">Keeps App • {notif_type}</span>
+        <span style="font-size:20px;font-weight:700;color:#64748B;">just now</span>
+      </div>
+      <div style="font-size:30px;font-weight:900;color:#0F172A;line-height:1.18;">{notif_headline}</div>
+      <div style="font-size:23px;font-weight:600;color:#475569;margin-top:6px;">{notif_body}</div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;margin-top:34px;background:rgba(15,23,42,0.88);border:2.5px solid #10B981;border-radius:40px;padding:42px 46px;box-shadow:0 24px 70px rgba(0,0,0,0.55);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;">
+      <span style="font-size:25px;font-weight:800;color:#94A3B8;">KEEPS RECEIPT SUMMARY</span>
+      <span style="background:#059669;color:#FFFFFF;font-size:22px;font-weight:900;padding:10px 22px;border-radius:20px;">{payoff_badge}</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:32px;">
+      <div style="flex:1;background:rgba(255,255,255,0.06);border-radius:24px;padding:24px;text-align:center;">
+        <div style="font-size:20px;font-weight:700;color:#94A3B8;">ORIGINAL PRICE</div>
+        <div style="font-size:44px;font-weight:800;color:#CBD5E1;text-decoration:line-through;margin-top:6px;">{paid_price}</div>
+      </div>
+      <div style="font-size:40px;font-weight:900;color:#34D399;">→</div>
+      <div style="flex:1;background:rgba(16,185,129,0.14);border:1.5px solid #10B981;border-radius:24px;padding:24px;text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:#6EE7B7;">PROTECTED VALUE</div>
+        <div style="font-size:44px;font-weight:900;color:#FFFFFF;margin-top:6px;">{new_price}</div>
+      </div>
+    </div>
+    <div style="width:100%;background:linear-gradient(90deg, #10B981 0%, #059669 100%);border-radius:28px;padding:28px;text-align:center;font-size:36px;font-weight:900;color:#FFFFFF;box-shadow:0 14px 34px rgba(16,185,129,0.35);">
+      {payoff_banner}
+    </div>
+  </div>
+  {subtitle_pill(scene_lines[3])}
+</div>"""
+
+    s5_html = f"""
+<div style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%, #2F1B6B 0%, #140B33 55%, #090517 100%);display:flex;flex-direction:column;align-items:center;padding:110px 70px 210px 70px;position:relative;">
+  <div style="position:absolute;top:520px;width:850px;height:750px;background:radial-gradient(circle, rgba(124,111,249,0.28) 0%, transparent 70%);z-index:0;"></div>
+  {brand_header(5, "WHY KEEPS")}
+  <div style="position:relative;z-index:2;width:940px;text-align:center;">
+    <h1 style="font-size:66px;font-weight:900;color:#FFFFFF;line-height:1.08;letter-spacing:-1.2px;">
+      One Smart App for <span style="color:#A78BFA;">Every Store</span> You Shop At.
+    </h1>
+    <p style="font-size:28px;font-weight:500;color:#CBD5E1;margin-top:14px;">
+      Everything you need to protect your purchases — in one private app.
+    </p>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:26px;">
+    <div style="background:rgba(255,255,255,0.07);border:1.5px solid rgba(56,189,248,0.45);border-radius:34px;padding:36px 32px;">
+      <div style="width:74px;height:74px;border-radius:22px;background:rgba(56,189,248,0.2);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:22px;">📷</div>
+      <div style="font-size:31px;font-weight:900;color:#FFFFFF;line-height:1.15;">2-Second Receipt Vault</div>
+      <div style="font-size:23px;font-weight:500;color:#CBD5E1;margin-top:12px;line-height:1.38;">Snap paper or digital receipts before thermal ink fades or gets lost.</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.07);border:1.5px solid rgba(16,185,129,0.45);border-radius:34px;padding:36px 32px;">
+      <div style="width:74px;height:74px;border-radius:22px;background:rgba(16,185,129,0.2);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:22px;">📉</div>
+      <div style="font-size:31px;font-weight:900;color:#FFFFFF;line-height:1.15;">Auto Price-Drop Alerts</div>
+      <div style="font-size:23px;font-weight:500;color:#CBD5E1;margin-top:12px;line-height:1.38;">Get pinged when an item drops in price so you can claim cash back.</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.07);border:1.5px solid rgba(245,158,11,0.45);border-radius:34px;padding:36px 32px;">
+      <div style="width:74px;height:74px;border-radius:22px;background:rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:22px;">⏰</div>
+      <div style="font-size:31px;font-weight:900;color:#FFFFFF;line-height:1.15;">Return Countdowns</div>
+      <div style="font-size:23px;font-weight:500;color:#CBD5E1;margin-top:12px;line-height:1.38;">Automatic reminders before 14-day or 30-day return windows close.</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.07);border:1.5px solid rgba(167,139,250,0.45);border-radius:34px;padding:36px 32px;">
+      <div style="width:74px;height:74px;border-radius:22px;background:rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:22px;">🔒</div>
+      <div style="font-size:31px;font-weight:900;color:#FFFFFF;line-height:1.15;">Private — No Bank Login</div>
+      <div style="font-size:23px;font-weight:500;color:#CBD5E1;margin-top:12px;line-height:1.38;">Never asks for your bank or credit card passwords. Just scan &amp; save.</div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;margin-top:30px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.16);border-radius:26px;padding:22px 32px;text-align:center;">
+    <span style="font-size:24px;font-weight:800;color:#E2E8F0;">Works with ANY store receipt • Target • Best Buy • Costco • Amazon • Walmart &amp; more</span>
+  </div>
+  {subtitle_pill(scene_lines[4])}
+</div>"""
+
+    s6_html = f"""
+<div style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%, #3B1F82 0%, #190C3E 55%, #090517 100%);display:flex;flex-direction:column;align-items:center;padding:110px 70px 210px 70px;position:relative;">
+  <div style="position:absolute;top:360px;width:780px;height:780px;background:radial-gradient(circle, rgba(139,92,246,0.38) 0%, transparent 70%);z-index:0;"></div>
+  {brand_header(6, "GET KEEPS FREE")}
+  <div style="position:relative;z-index:2;width:940px;text-align:center;margin-bottom:32px;">
+    <h1 style="font-size:66px;font-weight:900;color:#FFFFFF;line-height:1.08;letter-spacing:-1.2px;">
+      Download the <span style="color:#34D399;">Keeps App</span><br/>Free Today.
+    </h1>
+    <p style="font-size:27px;font-weight:500;color:#CBD5E1;margin-top:12px;">
+      Available on Google Play &amp; Apple App Store • No Bank Login Needed
+    </p>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;background:rgba(255,255,255,0.08);border:2px solid rgba(167,139,250,0.45);border-radius:34px;padding:26px 34px;margin-bottom:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <span style="background:#7C6FF9;color:#FFFFFF;font-size:20px;font-weight:900;padding:7px 20px;border-radius:18px;">STEP 1 • SEARCH IN STORE</span>
+      <span style="font-size:21px;font-weight:700;color:#CBD5E1;">Google Play &amp; App Store</span>
+    </div>
+    <div style="width:100%;background:#FFFFFF;border-radius:24px;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;border:3px solid #38BDF8;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span style="font-size:34px;">🔍</span>
+        <span style="font-size:36px;font-weight:900;color:#0F172A;">Keeps Receipt Scanner</span>
+      </div>
+      <div style="background:#2563EB;color:#FFFFFF;font-size:22px;font-weight:800;padding:12px 26px;border-radius:16px;">Search</div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;width:940px;background:rgba(255,255,255,0.08);border:2px solid rgba(16,185,129,0.55);border-radius:34px;padding:26px 34px;margin-bottom:28px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <span style="background:#10B981;color:#022C22;font-size:20px;font-weight:900;padding:7px 20px;border-radius:18px;">STEP 2 • TAP INSTALL</span>
+      <span style="font-size:21px;font-weight:800;color:#6EE7B7;">✓ Free to Start</span>
+    </div>
+    <div style="width:100%;background:#FFFFFF;border-radius:26px;padding:24px 28px;display:flex;align-items:center;gap:24px;">
+      <img src="{app_icon_b64}" style="width:134px;height:134px;border-radius:30px;box-shadow:0 12px 26px rgba(124,111,249,0.45);flex-shrink:0;" />
+      <div style="flex:1;">
+        <div style="font-size:31px;font-weight:900;color:#0F172A;line-height:1.15;">Keeps: Receipt Scanner Tracker</div>
+        <div style="font-size:21px;font-weight:700;color:#6366F1;margin-top:6px;">Receipt Vault • Return Alerts • Price Watch</div>
+        <div style="font-size:20px;font-weight:700;color:#059669;margin-top:8px;">🔒 Local-First Privacy • No Bank Login</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:#007AFF;color:#FFFFFF;font-size:24px;font-weight:900;padding:11px 30px;border-radius:24px;width:146px;text-align:center;">GET</div>
+        <div style="background:#059669;color:#FFFFFF;font-size:22px;font-weight:900;padding:11px 24px;border-radius:24px;width:146px;text-align:center;">Install</div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;display:flex;gap:24px;width:940px;margin-bottom:24px;">
+    <div style="flex:1;background:#FFFFFF;border-radius:26px;padding:18px 26px;display:flex;align-items:center;gap:18px;">
+      <div style="width:56px;height:56px;border-radius:15px;background:linear-gradient(135deg,#38BDF8,#2563EB);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M5 3l14 9-14 9V3z"/></svg>
+      </div>
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#64748B;">GET IT ON</div>
+        <div style="font-size:32px;font-weight:900;color:#0F172A;line-height:1.08;">Google Play</div>
+      </div>
+    </div>
+    <div style="flex:1;background:#FFFFFF;border-radius:26px;padding:18px 26px;display:flex;align-items:center;gap:18px;">
+      <div style="width:56px;height:56px;border-radius:15px;background:#7C6FF9;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+      </div>
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#64748B;">DOWNLOAD ON THE</div>
+        <div style="font-size:32px;font-weight:900;color:#0F172A;line-height:1.08;">App Store</div>
+      </div>
+    </div>
+  </div>
+  {subtitle_pill(scene_lines[5])}
+</div>"""
+
+    work_dir = tempfile.mkdtemp(prefix="keeps_story_")
+    try:
+        card_htmls = [s1_html, s2_html, s3_html, s4_html, s5_html, s6_html]
+        xfade_d = 0.35
+        seg_mp4s: List[str] = []
+        for idx, (chtml, dur) in enumerate(zip(card_htmls, seg_durations), start=1):
+            png_path = os.path.join(work_dir, f"story_{idx}.png")
+            _render_chrome_card_png(chtml, png_path, transparent=False)
+            clip_dur = dur + (xfade_d if idx < len(card_htmls) else 0.4)
+            frames = int(round(clip_dur * fps))
+            out_seg = os.path.join(work_dir, f"seg_{idx}.mp4")
+            vf = (
+                f"scale=1200:2133:flags=bilinear,"
+                f"zoompan=z='1+0.03*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps={fps},"
+                f"format=yuv420p"
+            )
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    png_path,
+                    "-vf",
+                    vf,
+                    "-t",
+                    f"{clip_dur:.2f}",
+                    "-an",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "21",
+                    out_seg,
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            seg_mp4s.append(out_seg)
+
+        xf_inputs: List[str] = []
+        for sp in seg_mp4s:
+            xf_inputs.extend(["-i", sp])
+        xf_filters: List[str] = []
+        offset = 0.0
+        prev_label = "[0:v]"
+        for i in range(1, len(seg_mp4s)):
+            offset += seg_durations[i - 1]
+            out_label = f"[v{i}]" if i < len(seg_mp4s) - 1 else "[vout]"
+            xf_filters.append(f"{prev_label}[{i}:v]xfade=transition=fade:duration={xfade_d:.2f}:offset={offset:.2f}{out_label}")
+            prev_label = out_label
+
+        video_only = os.path.join(work_dir, "video_xfade.mp4")
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                *xf_inputs,
+                "-filter_complex",
+                ";".join(xf_filters),
+                "-map",
+                "[vout]",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "21",
+                "-pix_fmt",
+                "yuv420p",
+                video_only,
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+        os.makedirs(os.path.dirname(os.path.abspath(output_mp4_path)), exist_ok=True)
+        bgm_path = _ensure_keeps_light_commercial_bgm()
+        vo_path = download_url_to_temp(audio_url, suffix="_vo.mp3") if audio_url else None
+        try:
+            if vo_path and os.path.exists(vo_path):
+                fade_start = max(0.0, total_dur - 1.5)
+                cmd_final = [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    video_only,
+                    "-i",
+                    vo_path,
+                    "-stream_loop",
+                    "-1",
+                    "-i",
+                    bgm_path,
+                    "-filter_complex",
+                    f"[1:a]highpass=f=80,equalizer=f=2600:t=q:w=1.2:g=2.5,"
+                    f"acompressor=threshold=-22dB:ratio=2.8:attack=5:release=65:makeup=4dB,"
+                    f"alimiter=limit=0.96,apad=whole_dur={total_dur:.2f},asplit=2[vo_main][vo_sc];"
+                    f"[2:a]highpass=f=110,lowpass=f=2200,equalizer=f=1400:t=q:w=1.0:g=-8,"
+                    f"volume=0.055,afade=t=in:st=0:d=0.8,afade=t=out:st={fade_start:.2f}:d=1.50[bgm_pre];"
+                    f"[bgm_pre][vo_sc]sidechaincompress=threshold=0.015:ratio=6:attack=10:release=250[bgm_ducked];"
+                    f"[vo_main][bgm_ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+                    f"alimiter=limit=0.97[aout]",
+                    "-map",
+                    "0:v",
+                    "-map",
+                    "[aout]",
+                    "-c:v",
+                    "copy",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-t",
+                    f"{total_dur:.2f}",
+                    "-movflags",
+                    "+faststart",
+                    output_mp4_path,
+                ]
+            else:
+                cmd_final = [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    video_only,
+                    "-stream_loop",
+                    "-1",
+                    "-i",
+                    bgm_path,
+                    "-map",
+                    "0:v",
+                    "-map",
+                    "1:a",
+                    "-c:v",
+                    "copy",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-t",
+                    f"{total_dur:.2f}",
+                    "-movflags",
+                    "+faststart",
+                    output_mp4_path,
+                ]
+            subprocess.run(cmd_final, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        finally:
+            if vo_path and os.path.exists(vo_path):
+                try:
+                    os.unlink(vo_path)
+                except OSError:
+                    pass
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+    return {
+        "width": W,
+        "height": H,
+        "frame_rate": fps,
+        "duration": total_dur,
+        "file_size": os.path.getsize(output_mp4_path),
+        "render_time_seconds": round(time.time() - t0, 2),
+    }
+
+
+def _synthesize_word_timings(spoken_script: str, total_dur: float) -> List[Dict[str, Any]]:
+    """Fallback even word timing distribution when ElevenLabs alignment is unavailable."""
+    words = [w for w in str(spoken_script or "").split() if w.strip()]
+    if not words:
+        return []
+    step = max(0.12, (total_dur - 0.15) / float(len(words)))
+    timings: List[Dict[str, Any]] = []
+    t_cur = 0.05
+    for w in words:
+        t_end = min(total_dur, t_cur + step * 0.92)
+        timings.append({"word": w, "start": round(t_cur, 3), "end": round(t_end, 3)})
+        t_cur += step
+    return timings
+
+
+def _group_caption_chunks(word_timings: List[Dict[str, Any]], words_per_chunk: int = 3) -> List[Dict[str, Any]]:
+    """Group word timings into 3-word active-highlight caption chunks."""
+    chunks: List[Dict[str, Any]] = []
+    cleaned = [w for w in (word_timings or []) if str(w.get("word") or "").strip()]
+    for idx in range(0, len(cleaned), words_per_chunk):
+        group = cleaned[idx : idx + words_per_chunk]
+        next_start = float(cleaned[idx + words_per_chunk]["start"]) if (idx + words_per_chunk) < len(cleaned) else None
+        c_start = float(group[0].get("start") or 0.0)
+        c_end = next_start if next_start is not None else float(group[-1].get("end") or (c_start + 0.6)) + 0.25
+        chunks.append({"words": group, "start": c_start, "end": max(c_start + 0.15, c_end)})
+    return chunks
+
+
+def _draw_cyber_reel_overlay(
+    W: int,
+    strip_h: int,
+    strip_y: int,
+    hook_text: str,
+    fix_badge: str,
+    show_hook: bool,
+    show_fix: bool,
+    active_chunk: Optional[Dict[str, Any]],
+    active_word_idx: int,
+) -> bytes:
+    """Render crisp RGBA overlay strip (hook banner + burned-in active-highlight captions)."""
+    ov = Image.new("RGBA", (W, strip_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(ov, "RGBA")
+
+    if show_hook and hook_text:
+        font_alert = get_font("Inter", "700", 26)
+        font_hook = get_font("InterDisplay", "900", 54)
+        hook_lines = wrap_text_lines(hook_text.upper(), font_hook, W - 220)[:3]
+        box_h = 84 + len(hook_lines) * 64 + 34
+        top_y = 260 - strip_y
+        draw.rounded_rectangle(
+            [70, top_y, W - 70, top_y + box_h],
+            radius=28,
+            fill=(10, 15, 28, 224),
+            outline=(239, 68, 68, 240),
+            width=4,
+        )
+        alert_lbl = "SECURITY ALERT"
+        ab = draw.textbbox((0, 0), alert_lbl, font=font_alert)
+        alert_pill_w = (ab[2] - ab[0]) + 40
+        draw.rounded_rectangle([104, top_y + 22, 104 + alert_pill_w, top_y + 64], radius=18, fill=(220, 38, 38, 245))
+        draw.text((124, top_y + 28), alert_lbl, font=font_alert, fill=(255, 255, 255, 255))
+        cur_y = top_y + 84
+        for line in hook_lines:
+            draw.text((104, cur_y), line, font=font_hook, fill=(255, 255, 255, 255))
+            cur_y += 64
+
+    if show_fix and fix_badge:
+        font_fix_lbl = get_font("Inter", "800", 24)
+        font_fix = get_font("InterDisplay", "800", 38)
+        fix_lines = wrap_text_lines(fix_badge.upper(), font_fix, W - 200)[:2]
+        box_h = 46 + len(fix_lines) * 46 + 24
+        top_y = 270 - strip_y
+        draw.rounded_rectangle(
+            [70, top_y, W - 70, top_y + box_h],
+            radius=24,
+            fill=(6, 24, 32, 220),
+            outline=(34, 211, 238, 235),
+            width=3,
+        )
+        draw.text((102, top_y + 18), "ACTION TO TAKE", font=font_fix_lbl, fill=(34, 211, 238, 255))
+        cur_y = top_y + 52
+        for line in fix_lines:
+            draw.text((102, cur_y), line, font=font_fix, fill=(248, 250, 252, 255))
+            cur_y += 46
+
+    if active_chunk and active_chunk.get("words"):
+        font_cap = get_font("InterDisplay", "900", 58)
+        words = active_chunk["words"]
+        gap = 20
+        word_boxes: List[Tuple[str, int, int, int]] = []
+        total_w = 0
+        max_h = 68
+        for i, w_obj in enumerate(words):
+            w_txt = str(w_obj.get("word") or "").strip().upper()
+            bbox = draw.textbbox((0, 0), w_txt, font=font_cap)
+            tw = max(12, bbox[2] - bbox[0])
+            th = max(40, bbox[3] - bbox[1])
+            max_h = max(max_h, th)
+            word_boxes.append((w_txt, tw, th, i))
+            total_w += tw + (gap if i < len(words) - 1 else 0)
+
+        max_allowed = W - 180
+        if total_w > max_allowed:
+            font_cap = get_font("InterDisplay", "900", 46)
+            word_boxes = []
+            total_w = 0
+            gap = 14
+            for i, w_obj in enumerate(words):
+                w_txt = str(w_obj.get("word") or "").strip().upper()
+                bbox = draw.textbbox((0, 0), w_txt, font=font_cap)
+                tw = max(10, bbox[2] - bbox[0])
+                th = max(36, bbox[3] - bbox[1])
+                word_boxes.append((w_txt, tw, th, i))
+                total_w += tw + (gap if i < len(words) - 1 else 0)
+
+        cap_center_x = 525
+        cap_top = 1210 - strip_y
+        pill_pad_x, pill_pad_y = 32, 22
+        pill_left = max(44, cap_center_x - total_w // 2 - pill_pad_x)
+        pill_right = min(W - 110, cap_center_x + total_w // 2 + pill_pad_x)
+        draw.rounded_rectangle(
+            [pill_left, cap_top, pill_right, cap_top + max_h + pill_pad_y * 2],
+            radius=24,
+            fill=(8, 12, 24, 210),
+        )
+        cur_x = (pill_left + pill_right - total_w) // 2
+        text_y = cap_top + pill_pad_y - 6
+        for w_txt, tw, _th, idx_w in word_boxes:
+            is_active = idx_w == active_word_idx
+            fill_col = (56, 189, 248, 255) if is_active else (248, 250, 252, 255)
+            draw.text((cur_x + 3, text_y + 3), w_txt, font=font_cap, fill=(0, 0, 0, 220))
+            draw.text((cur_x, text_y), w_txt, font=font_cap, fill=fill_col)
+            cur_x += tw + gap
+
+    return ov.tobytes()
+
+
+def _render_cyber_single_reel_to_mp4(payload: Dict[str, Any], output_mp4_path: str) -> Dict[str, Any]:
+    """
+    Render a fast-paced 20-35s Cybersecurity Single-Threat Reel (1080x1920, 30fps):
+      - Immediate 0.0s hook banner (no title cards, no dates)
+      - Portrait Pexels B-roll cuts every ~4.5s (or dark grid background fallback)
+      - Word-by-word active-highlight burned-in captions driven by ElevenLabs timestamps
+    """
+    import shutil
+
+    t0 = time.time()
+    W, H, fps = 1080, 1920, 30
+    hook_text = str(payload.get("hookText") or "STOP DOING THIS ONLINE").strip()
+    fix_badge = str(payload.get("fixBadge") or "").strip()
+    spoken_script = str(payload.get("spokenScript") or "").strip()
+    video_urls = [str(u).strip() for u in (payload.get("video_urls") or []) if str(u).strip()]
+    audio_url = str(payload.get("audio_url") or "").strip()
+    total_dur = max(1.0, float(payload.get("totalAudioDuration") or 28.0))
+
+    work_dir = tempfile.mkdtemp(prefix="cyber_reel_")
+    os.makedirs(os.path.dirname(os.path.abspath(output_mp4_path)), exist_ok=True)
+    try:
+        vo_path = download_url_to_temp(audio_url, suffix=".mp3") if audio_url else None
+        if vo_path and os.path.exists(vo_path):
+            probe = subprocess.run(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "format=duration",
+                    "-of",
+                    "default=noprint_wrappers=1:nokey=1",
+                    vo_path,
+                ],
+                capture_output=True,
+                text=True,
+            )
+            try:
+                probed_dur = float((probe.stdout or "").strip())
+                if probed_dur > 0.5:
+                    total_dur = max(probed_dur + 0.15, total_dur if payload.get("totalAudioDuration") else probed_dur + 0.15)
+            except ValueError:
+                pass
+
+        word_timings = payload.get("wordTimings") or []
+        if not word_timings and spoken_script:
+            word_timings = _synthesize_word_timings(spoken_script, total_dur)
+        chunks = _group_caption_chunks(word_timings, words_per_chunk=3)
+
+        # Download & normalize portrait B-roll segments (4.5s each)
+        clip_paths: List[str] = []
+        for idx, v_url in enumerate(video_urls[:4]):
+            raw_v = download_url_to_temp(v_url, suffix=".mp4")
+            if raw_v and os.path.exists(raw_v):
+                clip_paths.append(raw_v)
+
+        bg_mp4 = os.path.join(work_dir, "bg.mp4")
+        if clip_paths:
+            cut_dur = 4.5
+            n_segments = max(1, int(math.ceil(total_dur / cut_dur)))
+            seg_files: List[str] = []
+            for s_idx in range(n_segments):
+                src_clip = clip_paths[s_idx % len(clip_paths)]
+                seg_out = os.path.join(work_dir, f"seg_{s_idx}.mp4")
+                this_dur = min(cut_dur, max(0.5, total_dur - s_idx * cut_dur))
+                cmd_seg = [
+                    "ffmpeg",
+                    "-y",
+                    "-stream_loop",
+                    "-1",
+                    "-i",
+                    src_clip,
+                    "-t",
+                    f"{this_dur:.3f}",
+                    "-vf",
+                    f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={fps},setsar=1,eq=brightness=-0.10:contrast=1.10",
+                    "-an",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "22",
+                    "-pix_fmt",
+                    "yuv420p",
+                    seg_out,
+                ]
+                subprocess.run(cmd_seg, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                seg_files.append(seg_out)
+
+            concat_txt = os.path.join(work_dir, "concat.txt")
+            with open(concat_txt, "w", encoding="utf-8") as cf:
+                for sf in seg_files:
+                    cf.write(f"file '{sf}'\n")
+            subprocess.run(
+                ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c", "copy", bg_mp4],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            for cp in clip_paths:
+                try:
+                    os.unlink(cp)
+                except OSError:
+                    pass
+        else:
+            bg_img = Image.new("RGB", (W, H), (10, 17, 32))
+            draw_bg = ImageDraw.Draw(bg_img)
+            for x in range(0, W, 60):
+                draw_bg.line([(x, 0), (x, H)], fill=(18, 32, 56), width=1)
+            for y in range(0, H, 60):
+                draw_bg.line([(0, y), (W, y)], fill=(18, 32, 56), width=1)
+            bg_png = os.path.join(work_dir, "fallback_bg.png")
+            bg_img.save(bg_png)
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-loop",
+                    "1",
+                    "-i",
+                    bg_png,
+                    "-t",
+                    f"{total_dur:.3f}",
+                    "-vf",
+                    f"fps={fps},format=yuv420p",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "23",
+                    bg_mp4,
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+
+        strip_y = 240
+        strip_h = 1220
+        ov_fps = 12
+        n_ov_frames = max(1, int(math.ceil(total_dur * ov_fps)))
+        hook_end = min(3.5, total_dur * 0.45) if total_dur > 4.0 else total_dur * 0.65
+        fix_start = max(hook_end + 0.3, total_dur * 0.62)
+
+        ffmpeg_cmd = [
+            "ffmpeg",
+            "-y",
+            "-i",
+            bg_mp4,
+            "-f",
+            "rawvideo",
+            "-vcodec",
+            "rawvideo",
+            "-pix_fmt",
+            "rgba",
+            "-s",
+            f"{W}x{strip_h}",
+            "-r",
+            str(ov_fps),
+            "-i",
+            "-",
+        ]
+        if vo_path and os.path.exists(vo_path):
+            fade_st = max(0.0, total_dur - 0.5)
+            ffmpeg_cmd.extend(
+                [
+                    "-i",
+                    vo_path,
+                    "-filter_complex",
+                    f"[0:v][1:v]overlay=0:{strip_y}:shortest=1[vout];"
+                    f"[2:a]apad=whole_dur={total_dur:.3f},afade=t=out:st={fade_st:.3f}:d=0.5[aout]",
+                    "-map",
+                    "[vout]",
+                    "-map",
+                    "[aout]",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                ]
+            )
+        else:
+            ffmpeg_cmd.extend(
+                [
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "anullsrc=channel_layout=stereo:sample_rate=44100",
+                    "-filter_complex",
+                    f"[0:v][1:v]overlay=0:{strip_y}:shortest=1[vout]",
+                    "-map",
+                    "[vout]",
+                    "-map",
+                    "2:a",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "128k",
+                ]
+            )
+        ffmpeg_cmd.extend(
+            [
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "21",
+                "-pix_fmt",
+                "yuv420p",
+                "-t",
+                f"{total_dur:.3f}",
+                "-movflags",
+                "+faststart",
+                output_mp4_path,
+            ]
+        )
+
+        proc = subprocess.Popen(
+            ffmpeg_cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+        )
+        cache_state: Optional[Tuple[bool, bool, int, int]] = None
+        cached_bytes: bytes = b""
+        try:
+            for f_idx in range(n_ov_frames):
+                t_cur = f_idx / float(ov_fps)
+                show_hook = t_cur <= hook_end
+                show_fix = bool(fix_badge) and (t_cur >= fix_start)
+
+                c_idx = -1
+                w_idx = -1
+                cur_chunk = None
+                for ci, ch in enumerate(chunks):
+                    if ch["start"] <= t_cur <= ch["end"]:
+                        c_idx = ci
+                        cur_chunk = ch
+                        words = ch["words"]
+                        for wi, w_obj in enumerate(words):
+                            if t_cur >= float(w_obj.get("start") or 0.0):
+                                w_idx = wi
+                        break
+
+                state = (show_hook, show_fix, c_idx, w_idx)
+                if state != cache_state:
+                    cached_bytes = _draw_cyber_reel_overlay(
+                        W,
+                        strip_h,
+                        strip_y,
+                        hook_text,
+                        fix_badge,
+                        show_hook,
+                        show_fix,
+                        cur_chunk,
+                        w_idx,
+                    )
+                    cache_state = state
+                assert proc.stdin is not None
+                proc.stdin.write(cached_bytes)
+            assert proc.stdin is not None
+            proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        stderr_out = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"ffmpeg failed ({ret}): {stderr_out[-500:]}")
+        if vo_path and os.path.exists(vo_path):
+            try:
+                os.unlink(vo_path)
+            except OSError:
+                pass
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+    return {
+        "width": W,
+        "height": H,
+        "frame_rate": fps,
+        "duration": round(total_dur, 3),
         "file_size": os.path.getsize(output_mp4_path),
         "render_time_seconds": round(time.time() - t0, 2),
     }

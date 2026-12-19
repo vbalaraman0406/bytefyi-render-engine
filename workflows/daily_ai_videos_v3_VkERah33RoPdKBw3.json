@@ -2,13 +2,57 @@
   "id": "VkERah33RoPdKBw3",
   "name": "Daliy-AI-Videos-V3",
   "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "2e0fb60b-b54c-4c54-bed3-258d0f7a8515",
+    "liveVersionId": "2e0fb60b-b54c-4c54-bed3-258d0f7a8515",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "05196439-06d4-4f87-a39e-4b4bb0a5f2ff",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "14655418-39e8-4287-9f1b-393305a853f1",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "3ccfd871-d52c-4d07-bf4b-41ab0a61c159",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "4dde0a8e-abf1-498b-b074-9b00c336a6ba",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "64b730eb-82aa-4e69-8bb4-52a406a58d20",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "a5455a59-936a-4c09-bca7-ab230ab8b33e",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "c1057fe7-79b3-4b80-af00-d88de57af654",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
   "isArchived": false,
-  "versionId": "a9ecb8f3-9eaa-4e0f-8d6a-1754ee0bde80",
-  "activeVersionId": "a9ecb8f3-9eaa-4e0f-8d6a-1754ee0bde80",
+  "versionId": "2e0fb60b-b54c-4c54-bed3-258d0f7a8515",
+  "activeVersionId": "2e0fb60b-b54c-4c54-bed3-258d0f7a8515",
   "triggerCount": 1,
   "nodeCount": 44,
   "createdAt": "2025-10-02T23:11:06.409Z",
-  "updatedAt": "2026-11-17T01:41:14.994Z",
+  "updatedAt": "2026-12-19T19:52:11.235Z",
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": true
@@ -250,11 +294,6 @@
     "HTTP Request -Download Video for Uplaod": {
       "main": [
         [
-          {
-            "node": "Instagram Create Media Container",
-            "type": "main",
-            "index": 0
-          },
           {
             "node": "Clean & Return Safe Title",
             "type": "main",
@@ -835,7 +874,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -884,7 +923,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },

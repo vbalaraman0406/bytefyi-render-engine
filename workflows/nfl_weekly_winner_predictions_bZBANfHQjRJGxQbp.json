@@ -2,13 +2,57 @@
   "id": "bZBANfHQjRJGxQbp",
   "name": "NFL Weekly Winner Predictions (OpenSpider)",
   "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
+    "liveVersionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "18a0a478-cff1-446c-916a-9f9bc739a356",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "22",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "27",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "32",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "9cac781f-a6cd-49a2-b0e9-4b98df8edcff",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "9e353a50-758d-487c-9039-a022752f695d",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "bf530382-8f5f-4452-904c-0fda3dc75608",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
   "isArchived": false,
-  "versionId": "2aaed14a-eeba-4749-baaa-94b8c454d8e2",
-  "activeVersionId": "2aaed14a-eeba-4749-baaa-94b8c454d8e2",
+  "versionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
+  "activeVersionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
   "triggerCount": 1,
   "nodeCount": 54,
   "createdAt": "2025-11-04T05:31:00.528Z",
-  "updatedAt": "2026-11-08T08:29:23.676Z",
+  "updatedAt": "2026-12-19T19:52:09.514Z",
   "settings": {
     "availableInMCP": true,
     "timezone": "America/Los_Angeles"
@@ -602,11 +646,6 @@
             "node": "Upload YouTube",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "IG Create",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -847,7 +886,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -893,7 +932,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -1557,7 +1596,7 @@
     },
     {
       "parameters": {
-        "url": "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds?apiKey=<REDACTED_API_KEY>&regions=us&markets=h2h",
+        "url": "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds?apiKey=53389ad7cc3489b55c909f995e0f450d&regions=us&markets=h2h",
         "options": {}
       },
       "id": "d31412aa-6b3f-4597-9027-59ae6d34b23e",
@@ -1584,7 +1623,7 @@
     },
     {
       "parameters": {
-        "url": "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds?apiKey=<REDACTED_API_KEY>&regions=us&markets=player_anytime_td&oddsFormat=american",
+        "url": "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds?apiKey=53389ad7cc3489b55c909f995e0f450d&regions=us&markets=player_anytime_td&oddsFormat=american",
         "options": {
           "response": {
             "response": {}
@@ -1626,7 +1665,8 @@
               "value": "tank01-nfl-live-in-game-real-time-statistics-nfl.p.rapidapi.com"
             },
             {
-              "name": "x-rapidapi-key", "value": "<REDACTED_RAPIDAPI_KEY>"
+              "name": "x-rapidapi-key",
+              "value": "3c40e67bedmsh38a752c3d662210p19ed82jsn85d795405383"
             }
           ]
         },

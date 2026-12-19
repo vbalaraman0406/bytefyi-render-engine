@@ -2,13 +2,52 @@
   "id": "cQANSNTPHVFiFTOd",
   "name": "AI Hacker News Automation -V3",
   "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "90a32d5f-87fe-4c5c-9b92-28cac6ab6587",
+    "liveVersionId": "90a32d5f-87fe-4c5c-9b92-28cac6ab6587",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "33a0fd31-351d-424b-9429-c2a48129208f",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "78174c79-3ca5-4e2d-92c3-db508c414046",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "8304004e-3782-4b03-9f1a-1bc6b4778b95",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "9f93dd3a-6576-4b9d-90cc-a649c0d31be5",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "ae49cd14-177a-4ea4-9afb-37e05a47a75b",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "e5d364f7-c3af-403b-a153-b56af7ce4927",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
   "isArchived": false,
-  "versionId": "ef6d608c-0e92-4cfe-a15b-bf91fbccad31",
-  "activeVersionId": "ef6d608c-0e92-4cfe-a15b-bf91fbccad31",
-  "triggerCount": 1,
-  "nodeCount": 37,
+  "versionId": "90a32d5f-87fe-4c5c-9b92-28cac6ab6587",
+  "activeVersionId": "90a32d5f-87fe-4c5c-9b92-28cac6ab6587",
+  "triggerCount": 2,
+  "nodeCount": 39,
   "createdAt": "2025-10-20T20:52:33.499Z",
-  "updatedAt": "2026-11-06T23:20:56.750Z",
+  "updatedAt": "2026-12-19T19:53:28.654Z",
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -383,17 +422,6 @@
         ]
       ]
     },
-    "GCS - Upload Audio": {
-      "main": [
-        [
-          {
-            "node": "Build Cyber Video",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Build Cyber Video": {
       "main": [
         [
@@ -420,6 +448,74 @@
           }
         ]
       ]
+    },
+    "Schedule Trigger 530PM": {
+      "main": [
+        [
+          {
+            "node": "RSS Read TheHackerNews",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS krebsonsecurity",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read BleeppingComputer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read DarkReading",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read SecurityWeek",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read CISA",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read Zero Days News",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Read HackerNews All",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GCS - Upload Audio": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Fetch Pexels B-Roll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - Fetch Pexels B-Roll": {
+      "main": [
+        [
+          {
+            "node": "Build Cyber Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodes": [
@@ -428,8 +524,14 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 6,
-              "triggerAtMinute": 0
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                3,
+                5
+              ],
+              "triggerAtHour": 11,
+              "triggerAtMinute": 30
             }
           ]
         }
@@ -569,11 +671,11 @@
         "messages": {
           "values": [
             {
-              "content": "You are an elite cybersecurity news anchor creating a mobile vertical briefing. For the given story, output ONLY valid JSON (no markdown, no extra text) with these exact keys:\n{\n  \"script\": \"a clear, authoritative spoken anchor line explaining what happened and how to stay safe, strictly 18 to 24 words, no headers or stage directions\",\n  \"severity\": \"a 2-4 word severity tag in ALL CAPS, e.g. 'CRITICAL ZERO-DAY', 'HIGH RISK \u2022 ACTIVE EXPLOIT', 'RANSOMWARE ALERT', or 'MALWARE CAMPAIGN'\",\n  \"headline\": \"a clear, specific 6-9 word headline in Title Case explaining what happened (avoid vague 3-word titles)\",\n  \"whatHappened\": \"1 plain-English sentence (15-21 words) explaining clearly how the vulnerability, breach, or attack works\",\n  \"whoAffected\": \"1 concise phrase (10-15 words) naming the specific software, devices, or users at risk\",\n  \"howToStaySafe\": \"1 concrete, actionable step (12-18 words) telling viewers exactly how to protect themselves right now\"\n}",
+              "content": "You are a CISSP cybersecurity practitioner creating a sharp 20-35 second vertical Instagram Reel covering ONE single threat or defense insight.\nOutput ONLY valid JSON (no markdown fences) with these exact keys:\n{\n  \"hookText\": \"2 to 5 ALL-CAPS words creating immediate urgency in the first 2 seconds (NO dates, NO show title, e.g. 'PATCH CHROME RIGHT NOW' or 'STOP USING SMS CODES')\",\n  \"fixBadge\": \"1 concrete short defense step (max 40 chars, e.g. 'UPDATE CHROME TO v132 TODAY')\",\n  \"spokenScript\": \"Strictly 55 to 72 spoken words total. Sentence 1 MUST hit immediately as a spoken hook (under 10 words, NO 'Welcome', NO dates, NO channel intro). Sentences 2-3 explain the real attack mechanism or impact in plain spoken English. Sentence 4 gives 1 exact concrete action viewers can take today.\",\n  \"pexelsQueries\": [\"short 2-3 word portrait B-roll query 1\", \"short 2-3 word portrait B-roll query 2\", \"short 2-3 word portrait B-roll query 3\"],\n  \"igQuestion\": \"One genuine open-ended question to spark viewer comments (no generic 'Follow for more')\",\n  \"hashtags\": [\"#CyberSecurity\", \"#InfoSec\", \"#CISSP\", \"#OnlinePrivacy\"],\n  \"ytTitle\": \"High-CTR YouTube Shorts title max 80 chars (no date prefix)\",\n  \"ytSummary\": \"2 crisp sentences explaining the vulnerability/fix with search keywords.\"\n}",
               "role": "system"
             },
             {
-              "content": "=Headline: {{ $json.title }}\nSource: {{ $json.source }}\nSummary: {{ $json.content }}"
+              "content": "=Threat Story: {{ $json.title }}\nSource: {{ $json.source }}\nDetails: {{ $json.content }}"
             }
           ]
         },
@@ -596,7 +698,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const items = $input.all();\nconst priority = ['zero-day','zero day','actively exploited','exploited in the wild','critical','ransomware','breach','cve-','rce','backdoor','supply chain','nation-state','apt','malware campaign'];\nconst general = ['vulnerability','exploit','malware','phishing','cyberattack','patch','trojan','spyware','ddos','data leak','hacked','compromise','threat actor','botnet','credential','infostealer'];\nconst cutoff = Date.now() - 24*60*60*1000;\nconst DOM = [['thehackernews','The Hacker News'],['krebsonsecurity','Krebs on Security'],['bleepingcomputer','BleepingComputer'],['darkreading','Dark Reading'],['securityweek','SecurityWeek'],['cisa.gov','CISA'],['cisa.','CISA'],['zerodayinitiative','Zero Day Initiative']];\nconst seen = new Set();\nlet rel = items.map(it => {\n  const j = it.json;\n  const title = (j.title || '').toString();\n  const desc = (j.contentSnippet || j.content || j.description || '').toString();\n  const ds = j.isoDate || j.pubDate;\n  const dt = ds ? new Date(ds).getTime() : 0;\n  const text = (title + ' ' + desc).toLowerCase();\n  const blob = JSON.stringify(j).toLowerCase();\n  let source = 'Cyber Desk';\n  for (const [d, n] of DOM) {\n    if (blob.includes(d)) { source = n; break; }\n  }\n  return { title, desc, dt, isPrio: priority.some(k => text.includes(k)), isGen: general.some(k => text.includes(k)), source };\n})\n.filter(x => x.title && (x.dt >= cutoff || x.dt === 0) && (x.isPrio || x.isGen))\n.filter(x => {\n  const k = x.title.toLowerCase().slice(0, 60);\n  if (seen.has(k)) return false;\n  seen.add(k);\n  return true;\n});\nrel.sort((a, b) => (b.isPrio - a.isPrio) || (b.dt - a.dt));\nreturn rel.slice(0, 4).map(x => ({\n  json: {\n    title: x.title,\n    content: x.desc.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 500),\n    source: x.source\n  }\n}));"
+        "jsCode": "const items = $input.all();\nconst staticData = $getWorkflowStaticData('global');\nconst used = Array.isArray(staticData.usedCyberTopics) ? staticData.usedCyberTopics : [];\nconst usedSet = new Set(used);\n\nconst priority = ['zero-day','zero day','actively exploited','exploited in the wild','critical','ransomware','breach','cve-','rce','backdoor','supply chain','chrome','apple','iphone','microsoft','windows','passkey','mfa','vpn'];\nconst general = ['vulnerability','exploit','malware','phishing','cyberattack','patch','trojan','spyware','data leak','hacked','compromise','threat actor','credential','infostealer','scam','qr code'];\nconst DOM = [['thehackernews','The Hacker News'],['krebsonsecurity','Krebs on Security'],['bleepingcomputer','BleepingComputer'],['darkreading','Dark Reading'],['securityweek','SecurityWeek'],['cisa.gov','CISA'],['cisa.','CISA'],['zerodayinitiative','Zero Day Initiative']];\n\nconst seen = new Set();\nconst parsed = items.map(it => {\n  const j = it.json || {};\n  const title = (j.title || '').toString().trim();\n  const desc = (j.contentSnippet || j.content || j.description || '').toString().replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();\n  const ds = j.isoDate || j.pubDate;\n  const dt = ds ? new Date(ds).getTime() : 0;\n  const text = (title + ' ' + desc).toLowerCase();\n  const blob = JSON.stringify(j).toLowerCase();\n  let source = 'Security Research';\n  for (const [d, n] of DOM) {\n    if (blob.includes(d)) { source = n; break; }\n  }\n  const normKey = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 72);\n  let score = 0;\n  for (const k of priority) if (text.includes(k)) score += 3;\n  for (const k of general) if (text.includes(k)) score += 1;\n  return { title, desc: desc.slice(0, 700), dt, source, normKey, score };\n}).filter(x => {\n  if (!x.title || x.score === 0) return false;\n  if (seen.has(x.normKey)) return false;\n  seen.add(x.normKey);\n  return true;\n});\n\nconst now = Date.now();\nconst cut24 = now - 24 * 3600 * 1000;\nconst cut72 = now - 72 * 3600 * 1000;\n\nlet candidates = parsed.filter(x => !usedSet.has(x.normKey) && (x.dt >= cut24 || x.dt === 0));\nif (!candidates.length) candidates = parsed.filter(x => !usedSet.has(x.normKey) && (x.dt >= cut72 || x.dt === 0));\nif (!candidates.length) candidates = parsed.filter(x => !usedSet.has(x.normKey));\nif (!candidates.length) candidates = parsed;\n\ncandidates.sort((a, b) => (b.score - a.score) || (b.dt - a.dt));\n\nif (!candidates.length) {\n  return [{\n    json: {\n      title: 'Why SMS Two-Factor Authentication Fails Against SIM Swapping',\n      content: 'Attackers regularly hijack phone numbers via carrier social engineering and SS7 flaws to intercept SMS one-time codes. Security architects recommend migrating critical accounts to hardware security keys or passkeys.',\n      source: 'CISSP Security Brief'\n    }\n  }];\n}\n\nconst picked = candidates[0];\nstaticData.usedCyberTopics = [...used, picked.normKey].slice(-50);\n\nreturn [{\n  json: {\n    title: picked.title,\n    content: picked.desc,\n    source: picked.source\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -638,7 +740,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const src = $('Code-Prepare-TTS-Payload').first().json;\nconst out = [];\nfor (const item of $input.all()){\n  const j = item.json;\n  const b64 = j.audioContent || j.audio_base64;\n  const align = j.alignment || j.normalized_alignment;\n  let audioDuration = 0;\n  if (align && Array.isArray(align.character_end_times_seconds) && align.character_end_times_seconds.length){ audioDuration = align.character_end_times_seconds[align.character_end_times_seconds.length-1]; }\n  if (!audioDuration){ const w = (src.stories||[]).reduce((a,s)=>a+(s.words||0),0); audioDuration = Math.max(20, Math.round(w/2.6)); }\n  if (b64 && typeof b64==='string' && b64.length){\n    const buffer = Buffer.from(b64,'base64');\n    item.binary = { data: { mimeType:'audio/mpeg', data: buffer.toString('base64') } };\n    item.json = { fileName: `cyber_${src.currentDateFormatted}_${Date.now()}.mp3`, combinedTitle: src.combinedTitle, currentDateFormatted: src.currentDateFormatted, audioDuration, stories: src.stories, fullScriptForCreatomate: src.fullScriptForCreatomate };\n  } else {\n    item.json.error = 'Audio content empty';\n  }\n  out.push(item);\n}\nreturn out;"
+        "jsCode": "const src = $('Code-Prepare-TTS-Payload').first().json;\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const b64 = j.audioContent || j.audio_base64;\n  const align = j.alignment || j.normalized_alignment;\n  let audioDuration = 0;\n  const wordTimings = [];\n\n  if (align && Array.isArray(align.characters) && Array.isArray(align.character_end_times_seconds)) {\n    const chars = align.characters;\n    const starts = align.character_start_times_seconds || [];\n    const ends = align.character_end_times_seconds;\n    if (ends.length) audioDuration = Number(ends[ends.length - 1]) || 0;\n\n    let curWord = '';\n    let wStart = null;\n    let wEnd = 0;\n    for (let i = 0; i < chars.length; i++) {\n      const ch = chars[i];\n      if (!ch || /\\s/.test(ch)) {\n        if (curWord) {\n          wordTimings.push({\n            word: curWord,\n            start: Number((wStart ?? 0).toFixed(3)),\n            end: Number(wEnd.toFixed(3))\n          });\n          curWord = '';\n          wStart = null;\n        }\n      } else {\n        if (wStart === null) wStart = Number(starts[i] ?? wEnd);\n        curWord += ch;\n        wEnd = Number(ends[i] ?? wStart + 0.15);\n      }\n    }\n    if (curWord) {\n      wordTimings.push({\n        word: curWord,\n        start: Number((wStart ?? 0).toFixed(3)),\n        end: Number(wEnd.toFixed(3))\n      });\n    }\n  }\n\n  if (!audioDuration) {\n    const w = src.wordCount || (src.spokenScript || '').split(/\\s+/).filter(Boolean).length;\n    audioDuration = Math.max(20, Math.round((w / 2.6) * 10) / 10);\n  }\n\n  if (b64 && typeof b64 === 'string' && b64.length) {\n    const buffer = Buffer.from(b64, 'base64');\n    item.binary = { data: { mimeType: 'audio/mpeg', data: buffer.toString('base64') } };\n    item.json = {\n      fileName: `cyber_${src.currentDateFormatted}_${Date.now()}.mp3`,\n      combinedTitle: src.combinedTitle,\n      currentDateFormatted: src.currentDateFormatted,\n      audioDuration,\n      wordTimings,\n      hookText: src.hookText,\n      fixBadge: src.fixBadge,\n      spokenScript: src.spokenScript,\n      igCaption: src.igCaption\n    };\n  } else {\n    item.json.error = 'Audio content empty';\n  }\n  out.push(item);\n}\nreturn out;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -663,7 +765,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -686,7 +788,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const outs = $input.all();\nconst filt = $('Filter - Latest & Relevant').all();\nconst parse = c => { try { const m = String(c).match(/\\{[\\s\\S]*\\}/); return m ? JSON.parse(m[0]) : null; } catch(e){ return null; } };\nconst clean = t => String(t).replace(/[<>]/g,'').trim();\nconst stories = []; const scripts = [];\nfor (let i=0;i<outs.length;i++){\n  const content = (outs[i].json.message && outs[i].json.message.content) || outs[i].json.content || outs[i].json.text || '';\n  const p = parse(content) || {};\n  const f = filt[i] ? filt[i].json : {};\n  const script = clean(p.script || content);\n  if (!script) continue;\n  scripts.push(script);\n  const whatHappened = clean(p.whatHappened || p.why || f.content || '').slice(0, 145);\n  const whoAffected = clean(p.whoAffected || `Systems and users running software covered in this ${f.source || 'security'} alert.`).slice(0, 120);\n  const howToStaySafe = clean(p.howToStaySafe || p.action || 'Apply the latest security patch immediately and audit system access logs.').slice(0, 140);\n  const severity = clean(p.severity || 'HIGH RISK \u2022 SECURITY ALERT').toUpperCase().slice(0, 32);\n  stories.push({\n    headline: clean(p.headline || f.title || 'Security Alert').slice(0, 68),\n    source: clean(f.source || 'Security'),\n    severity,\n    whatHappened,\n    whoAffected,\n    howToStaySafe,\n    why: whatHappened,\n    action: howToStaySafe,\n    script,\n    words: script.split(/\\s+/).filter(Boolean).length\n  });\n}\nif (!stories.length) throw new Error('No cyber stories to build');\nconst now = new Date();\nconst date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;\nconst cta = 'Follow byte f y i for daily cyber security alerts. Subscribe and stay one step ahead.';\nconst ctaWords = cta.split(/\\s+/).filter(Boolean).length;\nconst voiceover = scripts.join('  ') + '  ' + cta;\nconst ytTitle = clean(`Cyber Security News ${date} | ${stories.length} Threats You Must Know Today`);\nconst ytDescription = clean(`Today's top cybersecurity threats (${date}):\\n\\n` + stories.map((s,i)=>`${i+1}. ${s.headline} (${s.source})\\n   \u2022 What happened: ${s.whatHappened}\\n   \u2022 Who is affected: ${s.whoAffected}\\n   \u2022 How to stay safe: ${s.howToStaySafe}`).join('\\n\\n') + `\\n\\nStay secure and FOLLOW @bytefyi for daily cyber news.\\n\\n#CyberSecurity #InfoSec #Hacking #DataBreach #Ransomware #ZeroDay #Shorts #TechNews #CyberAwareness`);\nconst ytTags = ['cybersecurity','cyber security news','infosec','hacking news','data breach','ransomware','zero day','vulnerability','tech news','daily cyber news'].join(',');\nconst igCaption = `\ud83d\udd12 Cyber News ${date}\\n\\n` + stories.map((s,i)=>`${i+1}. ${s.headline}\\n   \u2705 Fix: ${s.howToStaySafe}`).join('\\n\\n') + `\\n\\nFollow @bytefyi for daily cyber alerts \ud83d\udee1\ufe0f\\n\\n#CyberSecurity #InfoSec #Hacking #DataBreach #Ransomware #Shorts`;\nconst combinedTitle = `${date} - Cyber News: ${stories.slice(0,3).map(s=>s.headline).join(' | ')}`.slice(0,190);\nreturn [{ json: { fullScriptForCreatomate: voiceover, stories, ctaWords, combinedTitle, currentDateFormatted: date, ytTitle, ytDescription, ytTags, igCaption } }];"
+        "jsCode": "const item = $input.first();\nconst filt = $('Filter - Latest & Relevant').first()?.json || {};\nconst rawContent = (item.json.message && item.json.message.content) || item.json.content || item.json.text || '';\n\nconst parseJson = (s) => {\n  try {\n    const m = String(s).match(/\\{[\\s\\S]*\\}/);\n    return m ? JSON.parse(m[0]) : null;\n  } catch (e) {\n    return null;\n  }\n};\nconst clean = (t) => String(t || '').replace(/[<>]/g, '').replace(/\\s+/g, ' ').trim();\nconst p = parseJson(rawContent) || {};\n\nlet spokenScript = clean(p.spokenScript || p.script || rawContent);\nif (!spokenScript) throw new Error('OpenAI returned empty spokenScript');\n\n// Hard word guard so ElevenLabs audio stays firmly inside 20-35 seconds (~55-76 words)\nconst words = spokenScript.split(/\\s+/).filter(Boolean);\nif (words.length > 76) {\n  spokenScript = words.slice(0, 74).join(' ').replace(/[,;:\\-]+$/, '') + '.';\n}\n\nconst hookText = clean(p.hookText || 'CRITICAL SECURITY ALERT').toUpperCase().slice(0, 48);\nconst fixBadge = clean(p.fixBadge || 'APPLY LATEST SECURITY PATCH').toUpperCase().slice(0, 44);\nconst pexelsQueries = Array.isArray(p.pexelsQueries) && p.pexelsQueries.length\n  ? p.pexelsQueries.slice(0, 3).map(q => clean(q))\n  : ['cybersecurity code screen', 'smartphone security lock', 'server room dark'];\n\nconst igQuestion = clean(p.igQuestion || 'Have you enabled hardware passkeys or auto-updates on your main accounts yet?');\nconst rawTags = Array.isArray(p.hashtags) ? p.hashtags : ['#CyberSecurity', '#InfoSec', '#CISSP', '#OnlinePrivacy'];\nconst hashtags = rawTags\n  .map(h => clean(h).replace(/[^#a-zA-Z0-9_]/g, ''))\n  .map(h => (h.startsWith('#') ? h : `#${h}`))\n  .filter(h => h.length > 2)\n  .slice(0, 5);\nwhile (hashtags.length < 3) hashtags.push('#CyberSecurity');\n\nconst ytTitle = clean(p.ytTitle || filt.title || hookText).slice(0, 88);\nconst ytSummary = clean(p.ytSummary || filt.content || spokenScript).slice(0, 260);\n\nconst now = new Date();\nconst date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;\n\nconst igCaption = `${ytTitle}\\n\\n${ytSummary}\\n\\nFix: ${fixBadge}\\n\\n${igQuestion}\\n\\n${hashtags.join(' ')}`;\nconst ytDescription = `${ytSummary}\\n\\nAction step: ${fixBadge}\\n\\n${igQuestion}\\n\\n${hashtags.join(' ')} #Shorts`;\nconst ytTags = 'cybersecurity,infosec,cissp,online security,zero day,hacking defense,data privacy';\nconst combinedTitle = `${date}_${hookText.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 48)}`;\n\nreturn [{\n  json: {\n    hookText,\n    fixBadge,\n    spokenScript,\n    fullScriptForCreatomate: spokenScript,\n    pexelsQueries,\n    igCaption,\n    ytTitle,\n    ytDescription,\n    ytTags,\n    combinedTitle,\n    currentDateFormatted: date,\n    wordCount: spokenScript.split(/\\s+/).filter(Boolean).length\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -723,7 +825,7 @@
             },
             {
               "name": "Authorization",
-              "value": "Bearer <REDACTED_TOKEN>"
+              "value": "Bearer REDACTED"
             }
           ]
         },
@@ -991,6 +1093,14 @@
               {
                 "name": "media_type",
                 "value": "REELS"
+              },
+              {
+                "name": "share_to_feed",
+                "value": "true"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $('Code-Prepare-TTS-Payload').first().json.igCaption }}"
               }
             ]
           }
@@ -1023,10 +1133,6 @@
               {
                 "name": "creation_id",
                 "value": "={{ $json.id }}"
-              },
-              {
-                "name": "caption",
-                "value": "={{ $('Code-Prepare-TTS-Payload').first().json.igCaption }}"
               }
             ]
           }
@@ -1247,7 +1353,57 @@
         -72
       ],
       "parameters": {
-        "jsCode": "const d = $('Code-Prepare-TTS-Payload').first().json;\nconst stories = d.stories || [];\nconst date = d.currentDateFormatted || '';\nconst audioUrl = $json.mediaLink;\nconst dur = Math.max(12, ($('Move & Rename Binary Data').first().json.audioDuration) || 45);\nconst ctaWords = d.ctaWords || 14;\n\nconst F = 'Montserrat', BG = '#050B16', RED = '#E11D48', CYAN = '#38BDF8', AMBER = '#FBBF24', EMERALD = '#10B981', WHITE = '#FFFFFF', SLATE = '#94A3B8';\nconst RECT = 'M 0 0 L 100 0 L 100 100 L 0 100 Z';\nconst BGVID = 'https://videos.pexels.com/video-files/39463971/16809077_1080_1920_30fps.mp4';\n\nconst els = [];\nconst fade = [{ type: 'fade', duration: 0.25 }];\nconst txt = o => els.push(Object.assign({ type: 'text', font_family: F, fill_color: WHITE, x_alignment: '50%', y_alignment: '50%', text_alignment: 'center' }, o));\nconst box = o => els.push(Object.assign({ type: 'shape', path: RECT }, o));\n\nconst total = Math.max(12, Math.ceil(dur * 10) / 10);\nconst storyWords = stories.reduce((a, s) => a + (s.words || 1), 0) || 1;\nconst grand = storyWords + ctaWords;\n\n// Static Masthead below Instagram profile overlay (y=285px, spans 230px..340px \u2014 leaves 0..220px clear for IG username/audio)\nbox({ x: '50%', y: '105px', width: '100%', height: '210px', fill_color: '#030710E6', time: 0, duration: total });\nbox({ x: '50%', y: '285px', width: '90%', height: '110px', border_radius: '20px', fill_color: '#0B1528F5', border_color: '#1E3A5F', border_width: '2px', time: 0, duration: total });\nbox({ x: '16.5%', y: '285px', width: '17%', height: '74px', border_radius: '14px', fill_color: RED, time: 0, duration: total });\ntxt({ text: 'CYBER\\nNEWS', x: '16.5%', y: '285px', width: '16%', font_size: '23px', font_weight: '800', line_height: '105%', fill_color: WHITE, time: 0, duration: total });\ntxt({ text: 'DAILY THREAT BRIEFING', x: '52%', y: '266px', width: '48%', font_size: '28px', font_weight: '800', fill_color: WHITE, text_alignment: 'left', time: 0, duration: total });\ntxt({ text: `BYTEFYI SECURITY DESK \u2022 ${date}`, x: '52%', y: '304px', width: '48%', font_size: '19px', font_weight: '600', fill_color: CYAN, text_alignment: 'left', time: 0, duration: total });\nbox({ x: '85.5%', y: '285px', width: '14%', height: '64px', border_radius: '14px', fill_color: '#112240', border_color: CYAN, border_width: '1.5px', time: 0, duration: total });\n\nlet cum = 0;\nconst nStories = Math.max(1, stories.length);\nstories.forEach((s, i) => {\n  const start = (cum / grand) * total;\n  const d2 = Math.max(2, (s.words / grand) * total);\n  cum += s.words || 1;\n\n  // Step counter in masthead (e.g. \"3 / 4\")\n  txt({ text: `${i + 1} / ${nStories}`, x: '85.5%', y: '285px', width: '13%', font_size: '28px', font_weight: '800', fill_color: CYAN, time: start, duration: d2 });\n\n  // Segmented Story Progress Bar (y=362px)\n  for (let k = 0; k < nStories; k++) {\n    const segW = (90 - (nStories - 1) * 1.8) / nStories;\n    const segX = 5 + segW / 2 + k * (segW + 1.8);\n    const segCol = k === i ? RED : (k < i ? '#2563EB' : '#1E293B');\n    box({ x: `${segX.toFixed(2)}%`, y: '362px', width: `${segW.toFixed(2)}%`, height: '8px', border_radius: '4px', fill_color: segCol, time: start, duration: d2 });\n  }\n\n  // Main Intelligence Card (y=870px, height=960px -> spans 390px to 1350px)\n  box({ x: '50%', y: '870px', width: '90%', height: '960px', border_radius: '28px', fill_color: '#081121FA', border_color: '#1E3A5F', border_width: '2px', time: start, duration: d2, animations: fade });\n  box({ x: '50%', y: '393px', width: '90%', height: '6px', border_radius: '3px', fill_color: RED, time: start, duration: d2 });\n\n  // Top Severity Badge (Left) + Source Pill (Right)\n  box({ x: '29%', y: '442px', width: '40%', height: '50px', border_radius: '12px', fill_color: '#3B0A18', border_color: RED, border_width: '1.5px', time: start, duration: d2 });\n  txt({ text: String(s.severity || `THREAT ${i + 1} OF ${nStories} \u2022 HIGH RISK`).toUpperCase(), x: '29%', y: '442px', width: '38%', font_size: '20px', font_weight: '800', fill_color: '#FDA4AF', time: start, duration: d2 });\n\n  box({ x: '72%', y: '442px', width: '38%', height: '50px', border_radius: '12px', fill_color: '#0F1D36', border_color: '#F59E0B88', border_width: '1.5px', time: start, duration: d2 });\n  txt({ text: `SOURCE: ${String(s.source || 'CYBER DESK').toUpperCase()}`, x: '72%', y: '442px', width: '36%', font_size: '19px', font_weight: '700', fill_color: AMBER, time: start, duration: d2 });\n\n  // Clear Left-Aligned Headline\n  txt({ text: String(s.headline || 'Critical Security Alert'), x: '50%', y: '548px', width: '82%', font_size: '42px', font_weight: '800', line_height: '116%', fill_color: WHITE, text_alignment: 'left', time: start, duration: d2, animations: fade });\n\n  // Section 1: 1. WHAT HAPPENED\n  box({ x: '50%', y: '715px', width: '82%', height: '185px', border_radius: '18px', fill_color: '#0D1B33', border_color: '#1E3A5F', border_width: '1.5px', time: start, duration: d2 });\n  box({ x: '9.5%', y: '715px', width: '8px', height: '185px', border_radius: '4px', fill_color: CYAN, time: start, duration: d2 });\n  txt({ text: '1. WHAT HAPPENED', x: '51%', y: '652px', width: '76%', font_size: '21px', font_weight: '800', fill_color: CYAN, text_alignment: 'left', time: start, duration: d2 });\n  txt({ text: String(s.whatHappened || s.why || ''), x: '51%', y: '732px', width: '76%', font_size: '27px', font_weight: '600', line_height: '122%', fill_color: WHITE, text_alignment: 'left', time: start, duration: d2, animations: fade });\n\n  // Section 2: 2. WHO IS AFFECTED\n  box({ x: '50%', y: '925px', width: '82%', height: '175px', border_radius: '18px', fill_color: '#0D1B33', border_color: '#1E3A5F', border_width: '1.5px', time: start, duration: d2 });\n  box({ x: '9.5%', y: '925px', width: '8px', height: '175px', border_radius: '4px', fill_color: AMBER, time: start, duration: d2 });\n  txt({ text: '2. WHO IS AFFECTED', x: '51%', y: '866px', width: '76%', font_size: '21px', font_weight: '800', fill_color: AMBER, text_alignment: 'left', time: start, duration: d2 });\n  txt({ text: String(s.whoAffected || 'Users and organizations running unpatched versions.'), x: '51%', y: '942px', width: '76%', font_size: '27px', font_weight: '600', line_height: '122%', fill_color: WHITE, text_alignment: 'left', time: start, duration: d2, animations: fade });\n\n  // Section 3: 3. HOW TO STAY SAFE\n  box({ x: '50%', y: '1175px', width: '82%', height: '265px', border_radius: '20px', fill_color: '#06281E', border_color: EMERALD, border_width: '2px', time: start, duration: d2, animations: fade });\n  box({ x: '28%', y: '1082px', width: '34%', height: '42px', border_radius: '10px', fill_color: EMERALD, time: start, duration: d2 });\n  txt({ text: '3. HOW TO STAY SAFE', x: '28%', y: '1082px', width: '32%', font_size: '20px', font_weight: '800', fill_color: '#022C22', time: start, duration: d2 });\n  txt({ text: String(s.howToStaySafe || s.action || 'Update immediately to the latest patched version.'), x: '50%', y: '1198px', width: '76%', font_size: '29px', font_weight: '700', line_height: '124%', fill_color: '#ECFDF5', text_alignment: 'left', time: start, duration: d2 });\n\n  // Live Synced Voiceover Transcript Bar (y=1475px, height=180px)\n  box({ x: '50%', y: '1475px', width: '90%', height: '180px', border_radius: '22px', fill_color: '#0B1528F2', border_color: '#38BDF866', border_width: '1.5px', time: start, duration: d2 });\n  txt({ text: 'LIVE VOICEOVER TRANSCRIPT', x: '50%', y: '1415px', width: '82%', font_size: '19px', font_weight: '800', fill_color: CYAN, text_alignment: 'left', time: start, duration: d2 });\n  txt({ text: `\"${String(s.script || '')}\"`, x: '50%', y: '1492px', width: '82%', font_size: '25px', font_weight: '600', line_height: '122%', fill_color: '#E2E8F0', text_alignment: 'left', time: start, duration: d2 });\n});\n\n// Outro Card\nconst cStart = (storyWords / grand) * total;\nconst cDur = Math.max(1.5, total - cStart);\ntxt({ text: 'DONE', x: '85.5%', y: '285px', width: '13%', font_size: '24px', font_weight: '800', fill_color: EMERALD, time: cStart, duration: cDur });\nbox({ x: '50%', y: '870px', width: '90%', height: '960px', border_radius: '28px', fill_color: '#081121FA', border_color: '#1E3A5F', border_width: '2px', time: cStart, duration: cDur, animations: fade });\nbox({ x: '50%', y: '393px', width: '90%', height: '6px', border_radius: '3px', fill_color: RED, time: cStart, duration: cDur });\ntxt({ text: 'STAY ONE STEP AHEAD', x: '50%', y: '640px', width: '82%', font_size: '54px', font_weight: '800', fill_color: WHITE, time: cStart, duration: cDur, animations: fade });\nbox({ x: '50%', y: '840px', width: '78%', height: '120px', border_radius: '22px', fill_color: RED, time: cStart, duration: cDur, animations: fade });\ntxt({ text: 'FOLLOW @bytefyi', x: '50%', y: '840px', width: '74%', font_size: '50px', font_weight: '800', fill_color: WHITE, time: cStart, duration: cDur });\ntxt({ text: 'DAILY CYBER BRIEFING \u2022 EVERY MORNING', x: '50%', y: '1010px', width: '82%', font_size: '30px', font_weight: '700', fill_color: AMBER, time: cStart, duration: cDur, animations: fade });\ntxt({ text: 'Save & share this briefing with your security team', x: '50%', y: '1100px', width: '80%', font_size: '28px', font_weight: '600', fill_color: SLATE, time: cStart, duration: cDur });\n\n// Audio layer\nels.push({ type: 'audio', name: 'VO', source: audioUrl, time: 0, duration: total });\n\n// Footer inside safe zone (y=1610px, well above Instagram bottom bar)\ntxt({ text: '@bytefyi  \u2022  Daily Cyber Threat Intelligence', x: '50%', y: '1610px', width: '80%', font_size: '24px', font_weight: '600', fill_color: SLATE, time: 0, duration: total });\n\n// Background Layers\nels.unshift({ type: 'shape', path: RECT, x: '50%', y: '50%', width: '100%', height: '100%', fill_color: '#050B16D8', time: 0, duration: total });\nels.unshift({ type: 'video', source: BGVID, x: '50%', y: '50%', width: '100%', height: '100%', fit: 'cover', loop: true, volume: '0%', time: 0, duration: total });\n\nreturn { json: { output_format: 'mp4', width: 1080, height: 1920, frame_rate: 30, fill_color: BG, duration: total, elements: els } };"
+        "jsCode": "const prep = $('Code-Prepare-TTS-Payload').first().json;\nconst ttsMeta = $('Move & Rename Binary Data').first().json;\nconst gcs = $('GCS - Upload Audio').first().json;\nconst audioUrl = gcs.mediaLink;\nconst dur = Math.max(12, Math.min(35.0, Number(ttsMeta.audioDuration || 26)));\n\nconst pexelsVideos = Array.isArray($json.videos) ? $json.videos : [];\nconst videoUrls = [];\nfor (const v of pexelsVideos) {\n  const files = Array.isArray(v.video_files) ? v.video_files : [];\n  const portraitHd = files\n    .filter(f => f.link && String(f.file_type || '').includes('mp4'))\n    .sort((a, b) => {\n      const aPort = (a.height || 0) >= (a.width || 0) ? 1 : 0;\n      const bPort = (b.height || 0) >= (b.width || 0) ? 1 : 0;\n      if (bPort !== aPort) return bPort - aPort;\n      return Math.abs((a.height || 0) - 1920) - Math.abs((b.height || 0) - 1920);\n    })[0];\n  if (portraitHd?.link) videoUrls.push(portraitHd.link);\n  if (videoUrls.length >= 3) break;\n}\n\nif (!videoUrls.length) {\n  videoUrls.push('https://videos.pexels.com/video-files/39463971/16809077_1080_1920_30fps.mp4');\n}\n\nreturn [{\n  json: {\n    mode: 'cyber_single_reel',\n    hookText: prep.hookText,\n    fixBadge: prep.fixBadge,\n    spokenScript: prep.spokenScript,\n    wordTimings: ttsMeta.wordTimings || [],\n    video_urls: videoUrls,\n    audio_url: audioUrl,\n    totalAudioDuration: Number(dur.toFixed(2)),\n    igCaption: prep.igCaption\n  }\n}];"
+      }
+    },
+    {
+      "id": "78174c79-3ca5-4e2d-92c3-db508c414046",
+      "name": "Schedule Trigger 530PM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -752,
+        48
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                2,
+                6,
+                0
+              ],
+              "triggerAtHour": 17,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e2105d3e-2623-442d-87fb-039db7428246",
+      "name": "HTTP Request - Fetch Pexels B-Roll",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1504,
+        -272
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "GET",
+        "options": {},
+        "url": "=https://api.pexels.com/videos/search?query={{ encodeURIComponent(($('Code-Prepare-TTS-Payload').first().json.pexelsQueries || ['cybersecurity dark server'])[0]) }}&orientation=portrait&per_page=8"
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UgwAMM08Pl3xQmFv",
+          "name": "Pexels API"
+        }
       }
     }
   ],

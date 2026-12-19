@@ -2,13 +2,57 @@
   "id": "163XwBGDvri4iDIE",
   "name": "Keeps App \u2013 Auto Instagram Reels & YouTube Shorts Promo",
   "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "92aeb394-9fdc-43a0-ab96-f7106ee57157",
+    "liveVersionId": "92aeb394-9fdc-43a0-ab96-f7106ee57157",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "028d2e70-4767-4282-88ae-cc56293f0cd7",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "2986215e-e8de-4066-afe5-4a8064ca83bf",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "4e9e6aac-4be6-48ea-bd56-7b727c78921f",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "5e8b044a-4025-4b87-989b-c43deecdb2bf",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "873ad401-e2d4-4ed9-8794-5c771ad6d5a0",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "ac4391e1-c633-450c-b4af-e2e3a5dc26e4",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "d1c933e0-e764-4649-a9df-af579280fffa",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
   "isArchived": false,
-  "versionId": "c62fc011-ed7b-413d-b854-2cfbf65c76ee",
-  "activeVersionId": "c62fc011-ed7b-413d-b854-2cfbf65c76ee",
+  "versionId": "92aeb394-9fdc-43a0-ab96-f7106ee57157",
+  "activeVersionId": "92aeb394-9fdc-43a0-ab96-f7106ee57157",
   "triggerCount": 1,
   "nodeCount": 33,
   "createdAt": "2026-11-02T23:47:56.177Z",
-  "updatedAt": "2026-11-26T03:00:50.369Z",
+  "updatedAt": "2026-12-19T19:52:11.871Z",
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": true,
@@ -212,11 +256,6 @@
     "HTTP Request -Download Video for Uplaod": {
       "main": [
         [
-          {
-            "node": "Instagram Create Media Container",
-            "type": "main",
-            "index": 0
-          },
           {
             "node": "Clean & Return Safe Title",
             "type": "main",
@@ -458,7 +497,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const store = $getWorkflowStaticData('global');\nconst styleKeys = [\n  'COSTCO_POLICY_PROOF',\n  'STORE_RETURN_GUIDE',\n  'THERMAL_RECEIPT_WARRANTY',\n  'PRIVACY_FIRST_TRACKER'\n];\n\nlet nextIdx = ((typeof store.keepsEditorialIndex === 'number' ? store.keepsEditorialIndex : -1) + 1) % styleKeys.length;\nif (!store.keepsEditorialApprovedInit) {\n  nextIdx = 0;\n  store.keepsEditorialApprovedInit = true;\n}\nstore.keepsEditorialIndex = nextIdx;\nconst styleKey = styleKeys[nextIdx] || 'COSTCO_POLICY_PROOF';\n\nconst styles = {\n  COSTCO_POLICY_PROOF: {\n    pillar: 'Consumer Policy Guide: Costco 30-Day Price Adjustment',\n    kicker: 'CONSUMER POLICY GUIDE  \u2022  COSTCO',\n    headline: 'Costco has a 30-day price adjustment policy. Most members never use it.',\n    subhead: 'If an item drops in price within 30 days of purchase, you can request the difference at the membership desk \u2014 without returning the item.',\n    founderHeadline: 'That is why I built Keeps \u2014 a quiet, private receipt tracker.',\n    includeRealCostcoReceipts: true,\n    voiceId: 'IZXMkokQbZW2tD1sqOTx',\n    topic: 'Explain Costco official 30-day price adjustment policy calmly, share my real Nov 10 ($43.56) and Nov 11 ($16.34) Visa refund slips ($59.90 total without returning anything), and mention Keeps quietly at the end as a private local-first receipt tracker with no bank login required.'\n  },\n  STORE_RETURN_GUIDE: {\n    pillar: 'Consumer Policy Guide: Retailer Return & Price-Match Windows',\n    kicker: 'CONSUMER POLICY GUIDE  \u2022  RETURN WINDOWS',\n    headline: 'Major retailers publish clear return & price-match windows. Most people simply forget the dates.',\n    subhead: 'Costco (30 days), Best Buy (15 days), and Target (14 days) all have official adjustment rules \u2014 if you still have the receipt in time.',\n    founderHeadline: 'Why I built a simple receipt tracker with zero bank linking.',\n    includeRealCostcoReceipts: false,\n    voiceId: 'IZXMkokQbZW2tD1sqOTx',\n    topic: 'Walk calmly through verified return and price-adjustment windows at Costco (30 days), Best Buy (15 days), and Target (14 days), why busy shoppers miss them, and quietly mention Keeps at the end as a privacy-first local receipt tracker.'\n  },\n  THERMAL_RECEIPT_WARRANTY: {\n    pillar: 'Consumer Education: Why Thermal Paper Receipts Fade',\n    kicker: 'CONSUMER TIP  \u2022  PRODUCT WARRANTIES',\n    headline: 'Thermal store receipts fade completely in 6 to 12 months \u2014 right when you need a warranty.',\n    subhead: 'Heat-sensitive ink degrades inside wallets and gloveboxes, leaving you without proof of purchase for a 1-year manufacturer claim.',\n    founderHeadline: 'How I keep every receipt legible without handing over bank logins.',\n    includeRealCostcoReceipts: false,\n    voiceId: 'IZXMkokQbZW2tD1sqOTx',\n    topic: 'Explain why thermal paper receipts fade before 1-year electronics or appliance warranties expire, how snapping a 2-second photo protects proof of purchase, and quietly mention Keeps as a local-first receipt vault.'\n  },\n  PRIVACY_FIRST_TRACKER: {\n    pillar: 'Founder Note: Tracking Receipts Without Sharing Bank Passwords',\n    kicker: 'FOUNDER NOTE  \u2022  PRIVACY FIRST',\n    headline: 'You should not have to link your bank account just to organize receipts and return dates.',\n    subhead: 'Most budgeting apps ask for bank credentials. Keeps works locally on your device from a simple photo of your receipt.',\n    founderHeadline: 'Built for privacy-first receipt, return, and warranty tracking.',\n    includeRealCostcoReceipts: false,\n    voiceId: 'IZXMkokQbZW2tD1sqOTx',\n    topic: 'Honest founder note explaining why I built Keeps with local-first storage and zero bank login required so shoppers can track paper receipts, return deadlines, warranties, and optional price-drop alerts privately.'\n  }\n};\n\nconst cfg = styles[styleKey] || styles.COSTCO_POLICY_PROOF;\n\nreturn [{\n  json: {\n    styleKey,\n    ...cfg,\n    autoPublish: true,\n    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.anantaventures.keeps',\n    storeAvailability: 'Search \"Keeps Receipt Scanner\" on Google Play'\n  }\n}];"
+        "jsCode": "const store = $getWorkflowStaticData('global');\nconst styleKeys = [\n  'PRICE_DROP_STORY',\n  'RETURN_DEADLINE_STORY',\n  'WARRANTY_VAULT_STORY',\n  'RECEIPT_ORGANIZER_STORY'\n];\n\nconst nextIdx = ((typeof store.keepsStoryIndex === 'number' ? store.keepsStoryIndex : -1) + 1) % styleKeys.length;\nstore.keepsStoryIndex = nextIdx;\nconst styleKey = styleKeys[nextIdx];\n\nconst stories = {\n  PRICE_DROP_STORY: {\n    voiceId: 'cgSgspJ2msm6clMCkdW9', // ElevenLabs Jessica \u2014 warm, expressive commercial female voice\n    voiceName: 'Jessica',\n    topic: 'Tell a warm, relatable 35-second commercial story about Maya, who bought Sony WH-1000XM5 headphones for $349.99 and almost tossed the paper receipt \u2014 until she scanned it in the Keeps App in 2 seconds. While she went about her week, Keeps tracked her 30-day return window and watched the price automatically. Five days later, Keeps pinged her phone when the price dropped to $279.99, and she got $70 refunded back to her card without returning the item.',\n    defaultStory: {\n      characterName: 'Maya',\n      hookTop: 'Meet Maya.',\n      hookLine2: 'She Almost Threw Away',\n      hookHighlight: '$70.',\n      hookSubhead: 'Most receipts end up crumpled in a bag. Here is how the Keeps App turned one receipt into cash back.',\n      beforeResult: 'Missed price drops & expired returns',\n      afterResult: 'Saved $70 back to her card',\n      storeName: 'BEST BUY',\n      itemName: 'Sony WH-1000XM5',\n      paidPrice: '$349.99',\n      newPrice: '$279.99',\n      savedAmount: '$70.00',\n      returnWindow: '30 days',\n      alertTitle: '5 Days Later:',\n      alertHighlight: 'Keeps Pinged Her Phone!',\n      alertSubhead: 'Her headphones went on sale \u2014 before her return window closed.',\n      notifType: 'Price Drop Alert',\n      notifHeadline: 'Sony WH-1000XM5 dropped $70.00!',\n      notifBody: 'Tap to open your saved receipt & claim your price adjustment.',\n      payoffBadge: '\u2713 REFUND CLAIMED',\n      payoffBanner: '\ud83d\udcb0 +$70.00 Back on Maya\\'s Card \u2014 Without Returning Anything!'\n    }\n  },\n  RETURN_DEADLINE_STORY: {\n    voiceId: 'iP95p4xoKVk53GoZ742B', // ElevenLabs Chris \u2014 friendly, natural conversational male voice\n    voiceName: 'Chris',\n    topic: 'Tell a relatable 35-second commercial story about David, who bought a $249 Dyson hair dryer set that wasn\\'t right and almost forgot the 14-day return window. Because he snapped the receipt in the Keeps App right after checkout, Keeps tracked the exact countdown and pinged him 3 days before the deadline \u2014 saving him $249 with zero stress.',\n    defaultStory: {\n      characterName: 'David',\n      hookTop: 'Meet David.',\n      hookLine2: 'He Almost Missed a',\n      hookHighlight: '$249 Return.',\n      hookSubhead: 'Busy weeks make 14-day return windows vanish. Here is how the Keeps App rescued his refund just in time.',\n      beforeResult: 'Expired return window, stuck with item',\n      afterResult: 'Alerted 3 days before deadline',\n      storeName: 'TARGET',\n      itemName: 'Dyson Hair Dryer Set',\n      paidPrice: '$249.00',\n      newPrice: '$249.00',\n      savedAmount: '$249.00',\n      returnWindow: '14 days',\n      alertTitle: '3 Days Left:',\n      alertHighlight: 'Keeps Reminded David!',\n      alertSubhead: 'A quick alert right before his store return deadline expired.',\n      notifType: 'Return Deadline Alert',\n      notifHeadline: '3 days left to return at Target!',\n      notifBody: 'Your digital receipt is ready \u2014 show it at checkout for a fast refund.',\n      payoffBadge: '\u2713 RETURNED ON TIME',\n      payoffBanner: '\ud83c\udf89 Full $249.00 Refunded \u2014 Zero Hunting for Paper Receipts!'\n    }\n  },\n  WARRANTY_VAULT_STORY: {\n    voiceId: 'cgSgspJ2msm6clMCkdW9', // ElevenLabs Jessica\n    voiceName: 'Jessica',\n    topic: 'Tell a relatable 35-second commercial story about Priya, whose $399 espresso machine stopped working 8 months after she bought it. The paper receipt in her drawer had completely faded blank \u2014 but because she snapped it in the Keeps App on day one, her crystal-clear digital receipt and 1-year warranty were waiting in her Keeps Vault, getting her a free replacement in minutes.',\n    defaultStory: {\n      characterName: 'Priya',\n      hookTop: 'Meet Priya.',\n      hookLine2: 'Her Paper Receipt',\n      hookHighlight: 'Faded Blank.',\n      hookSubhead: 'Thermal receipts fade in months. Here is how the Keeps App protected her $399 warranty claim.',\n      beforeResult: 'Blank faded slip, warranty denied',\n      afterResult: 'Instant digital proof in Keeps Vault',\n      storeName: 'COSTCO',\n      itemName: 'Breville Espresso Bar',\n      paidPrice: '$399.99',\n      newPrice: '$0.00',\n      savedAmount: '$399.99',\n      returnWindow: '1-Year Warranty',\n      alertTitle: '8 Months Later:',\n      alertHighlight: 'Keeps Saved Her Claim!',\n      alertSubhead: 'Her paper slip faded, but Keeps had her full digital receipt ready.',\n      notifType: 'Warranty Vault Active',\n      notifHeadline: '1-Year Warranty Still Active!',\n      notifBody: 'Tap to share your crisp digital receipt for a free replacement.',\n      payoffBadge: '\u2713 WARRANTY APPROVED',\n      payoffBanner: '\ud83d\udee1\ufe0f $399.99 Replacement Approved \u2014 Saved by Keeps Vault!'\n    }\n  },\n  RECEIPT_ORGANIZER_STORY: {\n    voiceId: 'iP95p4xoKVk53GoZ742B', // ElevenLabs Chris\n    voiceName: 'Chris',\n    topic: 'Tell a relatable 35-second commercial story about Alex, who used to stuff crumpled receipts into his wallet and car glovebox and lose track of spending, returns, and warranties. Now he snaps every receipt in 2 seconds with the Keeps App \u2014 no bank login required \u2014 giving him one private dashboard for every store he shops at.',\n    defaultStory: {\n      characterName: 'Alex',\n      hookTop: 'Meet Alex.',\n      hookLine2: 'He Ditched Paper',\n      hookHighlight: 'Clutter.',\n      hookSubhead: 'No more crumpled receipts in wallets or gloveboxes. Here is how the Keeps App keeps every purchase organized.',\n      beforeResult: 'Lost slips & forgotten return dates',\n      afterResult: 'Every receipt organized in 2 seconds',\n      storeName: 'HOME DEPOT',\n      itemName: 'DeWalt 20V Drill Kit',\n      paidPrice: '$199.00',\n      newPrice: '$159.00',\n      savedAmount: '$40.00',\n      returnWindow: '90 days',\n      alertTitle: 'One Private App:',\n      alertHighlight: 'Every Receipt Ready!',\n      alertSubhead: 'Search any store, check return dates, and catch price drops automatically.',\n      notifType: 'Price Drop Alert',\n      notifHeadline: 'DeWalt Drill Kit dropped $40.00!',\n      notifBody: 'Open your saved receipt in Keeps to claim your adjustment.',\n      payoffBadge: '\u2713 $40 SAVED',\n      payoffBanner: '\u2728 Every Receipt Organized + $40.00 Price Drop Caught!'\n    }\n  }\n};\n\nconst cfg = stories[styleKey] || stories.PRICE_DROP_STORY;\n\nreturn [{\n  json: {\n    autoPublish: true,\n    styleKey,\n    voiceId: cfg.voiceId,\n    voiceName: cfg.voiceName,\n    topic: cfg.topic,\n    defaultStory: cfg.defaultStory,\n    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.anantaventures.keeps',\n    appStoreUrl: 'https://apps.apple.com/app/id6758263177'\n  }\n}];"
       },
       "id": "42fc6351-08c6-47cb-b806-7b9319f19104",
       "name": "Select Topic & Config",
@@ -599,18 +638,18 @@
         "messages": {
           "values": [
             {
-              "content": "=You are the indie founder of Keeps: Receipt Scanner Tracker speaking calmly and honestly to consumers in the style of Wirecutter, Consumer Reports, or an authentic founder build-in-public post.\n\nSTRICT ANTI-SCAM & TRUST RULES (NON-NEGOTIABLE):\n1. NEVER use clickbait, hype, or infomercial language. FORBIDDEN words/phrases: \"secret hack\", \"stores owe you\", \"free cash\", \"claim your cash now\", \"lose $800/year\", \"download in 5 seconds\", \"1-tap AI\", \"game-changer\", \"4.9 stars\", \"unlock\".\n2. NEVER invent fake products, fake prices, or fake refund numbers (never make up \"$189.90 -> $130.00\" or \"Sony headphones $70 off\"). Only cite real, verifiable store policies (Costco 30-day price adjustment, Best Buy 15-day, Target 14-day) or the exact real Costco refund slips ($43.56 on Nov 10 and $16.34 on Nov 11, totaling $59.90).\n3. Spend 75-80% of the script teaching genuinely useful, verifiable consumer information first. Only mention Keeps calmly in the final 2 scenes (scenes 5 and 6) as a simple, privacy-first tool you built that requires NO bank account login.\n4. Write like a real, calm human speaking naturally \u2014 short, clear sentences with zero exclamation-mark shouting.\n5. Return ONLY a single valid JSON object with no markdown fences.",
+              "content": "=You are an award-winning mobile app commercial creative director writing scripts for **Keeps: Receipt Scanner Tracker** (the Keeps App) \u2014 an iOS & Android app that lets shoppers snap any paper or digital receipt in 2 seconds to track return deadlines, store warranties safely, and catch automatic price-drop alerts \u2014 with ZERO bank account login required.\n\nCRITICAL COMMERCIAL STORYTELLING RULES:\n1. NAME THE KEEPS APP IN SCENE 1 (first 5 seconds) so viewers immediately know this is a commercial for the Keeps App \u2014 never a Costco or store ad!\n2. Tell a warm, relatable, human story across 6 tight scenes (~36\u201340 seconds total when spoken):\n   - Scene 1: Introduce the relatable character + problem + immediately name the Keeps App.\n   - Scene 2: Show Step 1 \u2014 snapping the receipt in the Keeps App in 2 seconds (no typing, no bank login).\n   - Scene 3: Show Step 2 \u2014 Keeps quietly tracking return countdowns, warranties, and prices in the background.\n   - Scene 4: Show Step 3 \u2014 the payoff! Keeps pings their phone with an alert and saves them money/stress.\n   - Scene 5: Summarize all 4 benefits of the Keeps App (receipt vault, price-drop alerts, return countdowns, private with no bank login) working for ANY store.\n   - Scene 6: Clear, friendly download CTA: \"Search Keeps Receipt Scanner on Google Play or the App Store and try it free today.\"\n3. Write in natural, conversational, spoken English (use contractions like \"she's\", \"didn't\", \"here's\") so ElevenLabs sounds like a real human commercial voice actor \u2014 NOT a robotic AI or infomercial!\n4. Keep each scene line punchy (14\u201320 words per scene) so the total video is a crisp 36\u201342 seconds.\n5. Return ONLY a single valid JSON object with no markdown fences.",
               "role": "system"
             },
             {
-              "content": "=Write a calm, trustworthy 6-scene vertical video script (~40 seconds total) for:\n- Style: {{ $json.styleKey }}\n- Kicker: {{ $json.kicker }}\n- Headline: {{ $json.headline }}\n- Topic instructions: {{ $json.topic }}\n\nReturn ONLY a valid JSON object with these exact keys:\n{\n  \"title\": \"string (clean, calm, factual title under 55 chars, NO clickbait, NO ALL-CAPS, NO exclamation marks)\",\n  \"sceneLines\": [\n    \"string (Scene 1 spoken line, 14-20 words, calm verifiable policy fact or real observation)\",\n    \"string (Scene 2 spoken line, 16-22 words, concrete example or real Nov 10 $43.56 Costco slip if COSTCO_POLICY_PROOF)\",\n    \"string (Scene 3 spoken line, 16-22 words, second slip $16.34 totaling $59.90 if COSTCO_POLICY_PROOF, or practical tip)\",\n    \"string (Scene 4 spoken line, 16-22 words, honest reason everyday shoppers miss these policies \u2014 fading ink, forgotten dates)\",\n    \"string (Scene 5 spoken line, 16-22 words, calm founder mention of Keeps \u2014 snap a receipt, no bank login or card linking required)\",\n    \"string (Scene 6 spoken line, 14-20 words, low-pressure closing: tracks returns, warranties, and optional price alerts; free to try on Google Play)\"\n  ],\n  \"instagramCaption\": \"string (calm, helpful 3-4 line editorial caption summarizing the consumer policy first, followed by a quiet note that Keeps is free to try on Google Play with no bank login required: https://play.google.com/store/apps/details?id=com.anantaventures.keeps + 5 clean non-spammy hashtags)\"\n}",
+              "content": "=Write a 6-scene story-driven mobile app commercial script for the **Keeps App** based on this story brief:\n- Story Theme: {{ $json.styleKey }}\n- Brief: {{ $json.topic }}\n\nReturn ONLY a single valid JSON object with these exact keys:\n{\n  \"title\": \"string (clean, catchy commercial title under 50 chars, mentions Keeps App, NO ALL-CAPS)\",\n  \"sceneLines\": [\n    \"string (Scene 1 spoken line, 15-20 words: hook + character + mentions the Keeps App)\",\n    \"string (Scene 2 spoken line, 15-20 words: Step 1 snapping the receipt in Keeps in 2 seconds, no bank login)\",\n    \"string (Scene 3 spoken line, 15-20 words: Step 2 Keeps dashboard watching return dates & prices in the background)\",\n    \"string (Scene 4 spoken line, 16-21 words: Step 3 the payoff \u2014 Keeps pinged their phone & saved them money/hassle)\",\n    \"string (Scene 5 spoken line, 15-20 words: all 4 benefits in one private app that works for every store)\",\n    \"string (Scene 6 spoken line, 14-18 words: Search Keeps Receipt Scanner on Google Play or the App Store and try it free today)\"\n  ],\n  \"instagramCaption\": \"string (engaging 4-line app commercial caption telling the quick story, listing 3 bullet benefits of Keeps App with no bank login required, and including both links: Google Play https://play.google.com/store/apps/details?id=com.anantaventures.keeps and App Store https://apps.apple.com/app/id6758263177 + 6 clean hashtags including #KeepsApp #ReceiptScanner #SavingMoney)\"\n}",
               "role": "user"
             }
           ]
         },
         "modelId": {
           "__rl": true,
-          "cachedResultName": "GPT-4O",
+          "cachedResultName": "GPT-4o",
           "mode": "list",
           "value": "gpt-4o"
         },
@@ -633,7 +672,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const cfg = $('Select Topic & Config').first().json;\nconst rawContent = ($input.first().json.message?.content || '{}')\n  .replace(/^```json\\s*/i, '')\n  .replace(/^```\\s*/i, '')\n  .replace(/```\\s*$/, '')\n  .trim();\n\nlet parsed = {};\ntry {\n  parsed = JSON.parse(rawContent);\n} catch (e) {\n  parsed = {};\n}\n\nconst defaultCostcoLines = [\n  \"Most Costco members do not realize there is an official thirty-day price adjustment policy.\",\n  \"Last week, I checked my own Costco run after getting an alert and received a forty-three dollar and fifty-six cent refund back on my Visa.\",\n  \"The next day, a second item went on sale for another sixteen dollars and thirty-four cents back \u2014 almost sixty dollars total without returning anything.\",\n  \"The only reason people miss these policies is simple: paper receipts get buried, thermal ink fades, and nobody remembers to re-check prices.\",\n  \"That is why I built a small, private app called Keeps. You just snap a photo of your receipt \u2014 no bank login or card linking required.\",\n  \"It tracks your return windows, warranties, and optional price-drop alerts in one place. It is free to try on Google Play if you find it useful.\"\n];\n\nlet sceneLines = Array.isArray(parsed.sceneLines) && parsed.sceneLines.length === 6\n  ? parsed.sceneLines.map(s => String(s || '').trim())\n  : defaultCostcoLines;\n\nconst fullVoiceoverText = sceneLines.join(' ');\nconst title = String(parsed.title || 'Costco 30-Day Price Adjustment Policy Explained').slice(0, 62).trim();\nconst instagramCaption = String(parsed.instagramCaption || `Most Costco members don't realize there's an official 30-day price adjustment policy \u2014 if an item goes on sale within 30 days, you can show your receipt at the membership desk for the difference without returning the item.\\n\\nI built Keeps to keep track of paper receipts, return deadlines, warranties, and optional price-drop reminders locally on your phone (no bank login required).\\n\\nFree to try on Google Play: ${cfg.playStoreUrl}\\n\\n#costco #consumertips #personalfinance #receipttracker #keepsapp`).trim();\n\nreturn [{\n  json: {\n    ...cfg,\n    title,\n    sceneLines,\n    fullVoiceoverText,\n    instagramCaption\n  }\n}];"
+        "jsCode": "const cfg = $('Select Topic & Config').first().json;\nconst rawContent = ($input.first().json.message?.content || '{}')\n  .replace(/^```json\\s*/i, '')\n  .replace(/^```\\s*/i, '')\n  .replace(/```\\s*$/, '')\n  .trim();\n\nlet parsed = {};\ntry {\n  parsed = JSON.parse(rawContent);\n} catch (e) {\n  parsed = {};\n}\n\nfunction cleanLine(str, fallback = '') {\n  const s = String(str || fallback)\n    .replace(/[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{FE00}-\\u{FE0F}]/gu, '')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  return s || fallback;\n}\n\nconst title = cleanLine(parsed.title, 'How the Keeps App Turns Receipts Into Savings');\n\nconst fallbackLines = [\n  'Meet Maya. After buying new headphones, she almost tossed the paper receipt, until she scanned it with the Keeps App.',\n  'She opened Keeps and snapped one quick photo. In two seconds, it saved the receipt, return date, and warranty, with no bank login.',\n  'While Maya went about her week, Keeps tracked her return countdown and monitored store prices automatically in the background.',\n  'Five days later, Keeps pinged her phone with a price drop alert. Maya showed her saved receipt and got seventy dollars back on her card.',\n  'Receipts, warranties, return countdowns, and price drop alerts, all inside one private app that works for every store you shop at.',\n  'Stop letting receipts cost you money. Search Keeps Receipt Scanner on Google Play or the App Store and try it free today.'\n];\n\nconst rawLines = Array.isArray(parsed.sceneLines) && parsed.sceneLines.length >= 6\n  ? parsed.sceneLines.slice(0, 6)\n  : fallbackLines;\n\nconst sceneLines = rawLines.map((l, i) => cleanLine(l, fallbackLines[i]));\nconst fullVoiceoverText = sceneLines.join(' ... ');\n\nconst instagramCaption = parsed.instagramCaption || `${sceneLines[0]}\\n\\nWhy shoppers love the Keeps App:\\n\u2022 2-Second AI Receipt & Warranty Vault\\n\u2022 Auto Return Window Countdowns & Price-Drop Alerts\\n\u2022 100% Private \u2014 No Bank Login Required\\n\\nSearch \"Keeps Receipt Scanner\" or download free:\\nGoogle Play: https://play.google.com/store/apps/details?id=com.anantaventures.keeps\\nApp Store: https://apps.apple.com/app/id6758263177\\n\\n#KeepsApp #ReceiptScanner #PriceMatch #SavingMoney #SmartShopping #MoneyTips`;\n\nreturn [{\n  json: {\n    ...cfg,\n    title,\n    story: cfg.defaultStory,\n    sceneLines,\n    fullVoiceoverText,\n    instagramCaption\n  }\n}];"
       },
       "id": "b80f9a08-1521-4c2a-a205-4531f6752e70",
       "name": "Extract Script Array",
@@ -646,7 +685,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const d = $('Extract Script Array').first().json;\nconst durInfo = $('Check Audio Length').first().json;\nconst audioUrl = $('GCS - Upload Audio').first().json.mediaLink;\n\nreturn [{\n  json: {\n    mode: 'keeps_editorial',\n    styleKey: d.styleKey,\n    kicker: d.kicker,\n    headline: d.headline,\n    subhead: d.subhead,\n    founderHeadline: d.founderHeadline,\n    includeRealCostcoReceipts: Boolean(d.includeRealCostcoReceipts),\n    storeAvailability: d.storeAvailability,\n    sceneLines: d.sceneLines,\n    videoDurations: durInfo.videoDurations,\n    totalAudioDuration: durInfo.totalAudioDuration,\n    audio_url: audioUrl\n  }\n}];"
+        "jsCode": "const d = $('Extract Script Array').first().json;\nconst durInfo = $('Check Audio Length').first().json;\nconst audioUrl = $('GCS - Upload Audio').first().json.mediaLink;\n\nreturn [{\n  json: {\n    mode: 'keeps_story_commercial',\n    styleKey: d.styleKey,\n    story: d.story,\n    sceneLines: d.sceneLines,\n    videoDurations: durInfo.videoDurations || [6.5, 7.0, 6.5, 7.0, 6.5, 6.5],\n    totalAudioDuration: durInfo.totalAudioDuration || 40.0,\n    audio_url: audioUrl\n  }\n}];"
       },
       "id": "c3219af1-2b15-4834-8c12-48edeab9953e",
       "name": "Collect Video URLs",
@@ -1063,6 +1102,9 @@
         1200,
         -1456
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "googleCloudStorageOAuth2Api": {
           "id": "c3fdpvl2qV0PHHhz",
@@ -1317,13 +1359,13 @@
             }
           ]
         },
-        "jsonBody": "={{ JSON.stringify({ text: $json.fullVoiceoverText, model_id: 'eleven_multilingual_v2', voice_settings: { stability: 0.54, similarity_boost: 0.80, style: 0.14, use_speaker_boost: true, speed: 0.98 } }) }}",
+        "jsonBody": "={{ JSON.stringify({ text: $json.fullVoiceoverText, model_id: 'eleven_multilingual_v2', voice_settings: { stability: 0.40, similarity_boost: 0.80, style: 0.35, use_speaker_boost: true, speed: 1.03 } }) }}",
         "method": "POST",
         "options": {},
         "sendBody": true,
         "sendHeaders": true,
         "specifyBody": "json",
-        "url": "=https://api.elevenlabs.io/v1/text-to-speech/{{ $json.voiceId || 'IZXMkokQbZW2tD1sqOTx' }}/with-timestamps?output_format=mp3_44100_128"
+        "url": "=https://api.elevenlabs.io/v1/text-to-speech/{{ $json.voiceId || 'cgSgspJ2msm6clMCkdW9' }}/with-timestamps?output_format=mp3_44100_128"
       },
       "credentials": {
         "httpHeaderAuth": {

@@ -1,0 +1,591 @@
+{
+  "id": "5vUMHZfq1wD6Uu8g",
+  "name": "F1 Weekly History & Tech Explainers (YouTube + Reels)",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
+    "liveVersionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "1043a787-f10f-47f1-93f7-7ce7d14d46a9",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "35c24ee9-838c-401b-88e1-2205307a0368",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "38c4e7c5-3d5f-491d-9d2f-ab3c6d52ac47",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "9d149a01-7477-4820-b60a-b42317b979e5",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "ccb13658-5858-400a-9ede-728d8159f1a7",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "f558a493-f49d-4707-a54c-3c8f7332c8df",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
+  "activeVersionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
+  "triggerCount": 1,
+  "nodeCount": 14,
+  "createdAt": "2026-11-25T20:02:55.752Z",
+  "updatedAt": "2026-12-19T19:52:35.318Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Weekly Thursday evergreen F1 History & Technical Explainers approval & YouTube/Reels publishing pipeline.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Weekly Thursday 14:00 UTC": {
+      "main": [
+        [
+          {
+            "node": "Prepare Weekly Episode Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Weekly Episode Payload": {
+      "main": [
+        [
+          {
+            "node": "Send Preview & Approval Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Preview & Approval Email": {
+      "main": [
+        [
+          {
+            "node": "Wait for Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Human Approval": {
+      "main": [
+        [
+          {
+            "node": "Download 16:9 YouTube Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download 16:9 YouTube Master": {
+      "main": [
+        [
+          {
+            "node": "Upload to YouTube (Public)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Now (Manual Test)": {
+      "main": [
+        [
+          {
+            "node": "Prepare Weekly Episode Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Episode Ready Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Weekly Episode Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to YouTube (Public)": {
+      "main": [
+        [
+          {
+            "node": "Download 1280x720 Thumbnail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download 1280x720 Thumbnail": {
+      "main": [
+        [
+          {
+            "node": "Set YouTube Custom Thumbnail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram Create Reel Container": {
+      "main": [
+        [
+          {
+            "node": "Wait for IG Processing (45s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for IG Processing (45s)": {
+      "main": [
+        [
+          {
+            "node": "Instagram Publish Reel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram Publish Reel": {
+      "main": [
+        [
+          {
+            "node": "Send Published Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set YouTube Custom Thumbnail": {
+      "main": [
+        [
+          {
+            "node": "Instagram Create Reel Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "d8bb91cc-f55f-4dbf-a6e2-956132a45813",
+      "name": "Weekly Thursday 14:00 UTC",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                4
+              ],
+              "triggerAtHour": 14,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "8236461b-3c1f-4b3a-8c1b-1ee21cdc239b",
+      "name": "Prepare Weekly Episode Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        192
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ep-title",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.body?.title || \"The Physics of the F1 Slipstream & Dirty Air: How Invisible Air Wins Races | F1 Aero Lab Ep. 01\" }}"
+            },
+            {
+              "id": "ep-desc",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.body?.description || \"At 330 km/h, air hits a Formula 1 car like a brick wall. In Episode 1 of F1 Aero & History Lab, we break down the complete physics of the F1 Slipstream, DRS, and Turbulent Dirty Air using 3D wind-tunnel graphics and telemetry curves.\\n\\nNew F1 Technical & History episode every Thursday!\" }}"
+            },
+            {
+              "id": "ep-ig-caption",
+              "name": "igCaption",
+              "type": "string",
+              "value": "={{ $json.body?.igCaption || ($json.body?.title ? $json.body.title.split(\"|\")[0].trim() + \".\\n\\nWhich F1 engineering innovation changed the sport the most?\\n\\n#Formula1 #F1Engineering #F1History #Motorsport\" : \"Formula 1 engineering deep dive.\\n\\nWhich F1 engineering innovation changed the sport the most?\\n\\n#Formula1 #F1Engineering #F1History #Motorsport\") }}"
+            },
+            {
+              "id": "ep-yt-url",
+              "name": "youtubeVideoUrl",
+              "type": "string",
+              "value": "={{ $json.body?.youtubeVideoUrl || \"https://storage.googleapis.com/bytesized-truths-audio-shorts/weekly_explainers/ep01_slipstream_dirty_air_youtube_16x9.mp4\" }}"
+            },
+            {
+              "id": "ep-reel-url",
+              "name": "instagramReelUrl",
+              "type": "string",
+              "value": "={{ $json.body?.instagramReelUrl || \"https://storage.googleapis.com/bytesized-truths-audio-shorts/weekly_explainers/ep01_slipstream_dirty_air_instagram_reel_9x16.mp4\" }}"
+            },
+            {
+              "id": "ep-thumb-url",
+              "name": "thumbnailUrl",
+              "type": "string",
+              "value": "={{ $json.body?.thumbnailUrl || \"https://storage.googleapis.com/bytesized-truths-audio-shorts/weekly_explainers/thumbnail_1280x720.png\" }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ccb13658-5858-400a-9ede-728d8159f1a7",
+      "name": "Send Preview & Approval Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        192
+      ],
+      "parameters": {
+        "sendTo": "coolvishnu@gmail.com",
+        "subject": "=\ud83c\udfce\ufe0f Weekly F1 Explainer Ready for Approval: {{ $json.title }}",
+        "message": "=<h2>F1 Aero &amp; History Lab \u2014 Weekly Release Preview</h2><p><strong>Title:</strong> {{ $json.title }}</p><p><strong>\ud83d\udcfa Watch 16:9 YouTube Master:</strong> <a href=\"{{ $json.youtubeVideoUrl }}\">Open YouTube Video</a></p><p><strong>\ud83d\udcf1 Watch 9:16 Instagram Reel / Short:</strong> <a href=\"{{ $json.instagramReelUrl }}\">Open Vertical Video</a></p><p><strong>\ud83d\uddbc\ufe0f View 1280x720 Thumbnail:</strong> <a href=\"{{ $json.thumbnailUrl }}\">Open Thumbnail</a></p><br/><p><a href=\"{{ $execution.resumeUrl }}\" style=\"background:#E10600;color:#ffffff;padding:12px 22px;text-decoration:none;border-radius:6px;font-weight:bold;\">\u2705 APPROVE &amp; AUTO-PUBLISH (YOUTUBE PUBLIC + THUMBNAIL + SHORT + INSTAGRAM REEL)</a></p>"
+      },
+      "webhookId": "6ec90c57-f26d-4226-8e5c-597d027dd440",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wbu2ratCymOfvY5X",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "f558a493-f49d-4707-a54c-3c8f7332c8df",
+      "name": "Wait for Human Approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        192
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      },
+      "webhookId": "9560f272-3b15-4527-bf0b-5d2cfced67e7"
+    },
+    {
+      "id": "0ef908c8-dba8-4690-98be-8b02055683c8",
+      "name": "Download 16:9 YouTube Master",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        192
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Prepare Weekly Episode Payload\").item.json.youtubeVideoUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "a30360e9-1a46-4b00-890f-eec81c6ebdac",
+      "name": "Upload to YouTube (Public)",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        192
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $(\"Prepare Weekly Episode Payload\").item.json.title }}",
+        "regionCode": "US",
+        "categoryId": "17",
+        "binaryProperty": "data",
+        "options": {
+          "description": "={{ $(\"Prepare Weekly Episode Payload\").item.json.description }}",
+          "privacyStatus": "public",
+          "tags": "F1,Formula 1,F1 Slipstream,F1 Dirty Air,F1 Technical Explained,F1 History,F1 Aerodynamics"
+        }
+      },
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "CPrv38AHnni8Ydui",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "id": "35c24ee9-838c-401b-88e1-2205307a0368",
+      "name": "Send Published Confirmation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1344,
+        192
+      ],
+      "parameters": {
+        "sendTo": "coolvishnu@gmail.com",
+        "subject": "=\ud83d\ude80 LIVE ON YOUTUBE & INSTAGRAM REELS: {{ $(\"Prepare Weekly Episode Payload\").item.json.title }}",
+        "message": "=<h3>Your Weekly F1 Explainer is LIVE on YouTube &amp; Instagram Reels!</h3><p><strong>\ud83d\udcfa YouTube 16:9 Main Video (Public + Thumbnail):</strong> <a href=\"https://www.youtube.com/watch?v={{ $(\"Upload to YouTube (Public)\").item.json.uploadId }}\">https://www.youtube.com/watch?v={{ $(\"Upload to YouTube (Public)\").item.json.uploadId }}</a></p><p><strong>\ud83d\udcf8 Instagram Reel Published ID:</strong> {{ $(\"Instagram Publish Reel\").item.json.id }}</p>"
+      },
+      "webhookId": "26fad5ed-f786-40c1-bff0-4be8a2e65ab8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wbu2ratCymOfvY5X",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "38c4e7c5-3d5f-491d-9d2f-ab3c6d52ac47",
+      "name": "Run Now (Manual Test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "9d149a01-7477-4820-b60a-b42317b979e5",
+      "name": "Episode Ready Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        384
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f1-weekly-explainer",
+        "responseMode": "onReceived"
+      },
+      "webhookId": "4151cbca-4f84-49f6-a175-409f924e9ddf"
+    },
+    {
+      "id": "249cfeed-b1f0-4aac-b27c-249b1674e170",
+      "name": "Download 1280x720 Thumbnail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1360,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "outputPropertyName": "thumbnail",
+              "responseFormat": "file"
+            }
+          }
+        },
+        "url": "={{ $(\"Prepare Weekly Episode Payload\").item.json.thumbnailUrl }}"
+      }
+    },
+    {
+      "id": "3a7b4fcb-40f4-4e2d-a27d-592b43de9729",
+      "name": "Set YouTube Custom Thumbnail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1580,
+        0
+      ],
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "contentType": "binaryData",
+        "inputDataFieldName": "thumbnail",
+        "method": "POST",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {},
+        "sendBody": true,
+        "url": "=https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={{ $(\"Upload to YouTube (Public)\").item.json.uploadId }}&uploadType=media"
+      },
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "CPrv38AHnni8Ydui",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "id": "11b082c3-6ffe-4c84-8d07-c32c3bf5f497",
+      "name": "Instagram Create Reel Container",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        0
+      ],
+      "parameters": {
+        "edge": "media",
+        "graphApiVersion": "v23.0",
+        "httpRequestMethod": "POST",
+        "node": "17841404200133843",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "video_url",
+                "value": "={{ $(\"Prepare Weekly Episode Payload\").item.json.instagramReelUrl }}"
+              },
+              {
+                "name": "media_type",
+                "value": "REELS"
+              },
+              {
+                "name": "share_to_feed",
+                "value": "true"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $(\"Prepare Weekly Episode Payload\").item.json.igCaption }}"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "919CDyXmalSRPmny",
+          "name": "Facebook Graph account 2"
+        }
+      }
+    },
+    {
+      "id": "1043a787-f10f-47f1-93f7-7ce7d14d46a9",
+      "name": "Wait for IG Processing (45s)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2460,
+        0
+      ],
+      "parameters": {
+        "amount": 45,
+        "resume": "timeInterval",
+        "unit": "seconds"
+      },
+      "webhookId": "b13716ae-7735-416a-b512-2b26c82314d9"
+    },
+    {
+      "id": "35df8321-6067-4a72-91bc-aa7353f06941",
+      "name": "Instagram Publish Reel",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2680,
+        0
+      ],
+      "parameters": {
+        "edge": "media_publish",
+        "graphApiVersion": "v23.0",
+        "httpRequestMethod": "POST",
+        "node": "17841404200133843",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $(\"Instagram Create Reel Container\").item.json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "919CDyXmalSRPmny",
+          "name": "Facebook Graph account 2"
+        }
+      }
+    }
+  ],
+  "nodeGroups": [],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}
