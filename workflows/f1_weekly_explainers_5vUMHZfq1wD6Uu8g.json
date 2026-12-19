@@ -4,8 +4,8 @@
   "active": true,
   "publicationStatus": {
     "status": "published",
-    "versionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
-    "liveVersionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
+    "versionId": "1455eb5c-701e-45f1-bd04-1db79e6ad3c0",
+    "liveVersionId": "1455eb5c-701e-45f1-bd04-1db79e6ad3c0",
     "pendingVersionId": null,
     "triggers": [
       {
@@ -42,12 +42,12 @@
     "errorMessage": null
   },
   "isArchived": false,
-  "versionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
-  "activeVersionId": "ad70ea99-2fa2-42e3-8f97-e014703203da",
+  "versionId": "1455eb5c-701e-45f1-bd04-1db79e6ad3c0",
+  "activeVersionId": "1455eb5c-701e-45f1-bd04-1db79e6ad3c0",
   "triggerCount": 1,
-  "nodeCount": 14,
+  "nodeCount": 16,
   "createdAt": "2026-11-25T20:02:55.752Z",
-  "updatedAt": "2026-12-19T19:52:35.318Z",
+  "updatedAt": "2026-12-19T20:55:07.711Z",
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": true
@@ -84,17 +84,6 @@
         [
           {
             "node": "Prepare Weekly Episode Payload",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Prepare Weekly Episode Payload": {
-      "main": [
-        [
-          {
-            "node": "Send Preview & Approval Email",
             "type": "main",
             "index": 0
           }
@@ -189,17 +178,6 @@
         ]
       ]
     },
-    "Wait for IG Processing (45s)": {
-      "main": [
-        [
-          {
-            "node": "Instagram Publish Reel",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Instagram Publish Reel": {
       "main": [
         [
@@ -216,6 +194,57 @@
         [
           {
             "node": "Instagram Create Reel Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for IG Processing (45s)": {
+      "main": [
+        [
+          {
+            "node": "Check IG Container Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check IG Container Status": {
+      "main": [
+        [
+          {
+            "node": "If IG Container Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If IG Container Ready": {
+      "main": [
+        [
+          {
+            "node": "Instagram Publish Reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for IG Processing (45s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Weekly Episode Payload": {
+      "main": [
+        [
+          {
+            "node": "Send Preview & Approval Email",
             "type": "main",
             "index": 0
           }
@@ -297,6 +326,12 @@
               "name": "thumbnailUrl",
               "type": "string",
               "value": "={{ $json.body?.thumbnailUrl || \"https://storage.googleapis.com/bytesized-truths-audio-shorts/weekly_explainers/thumbnail_1280x720.png\" }}"
+            },
+            {
+              "id": "ep-yt-id",
+              "name": "youtubeVideoId",
+              "type": "string",
+              "value": "={{ $json.body?.youtubeVideoId || \"\" }}"
             }
           ]
         }
@@ -396,13 +431,13 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1344,
-        192
+        3080,
+        -60
       ],
       "parameters": {
         "sendTo": "coolvishnu@gmail.com",
         "subject": "=\ud83d\ude80 LIVE ON YOUTUBE & INSTAGRAM REELS: {{ $(\"Prepare Weekly Episode Payload\").item.json.title }}",
-        "message": "=<h3>Your Weekly F1 Explainer is LIVE on YouTube &amp; Instagram Reels!</h3><p><strong>\ud83d\udcfa YouTube 16:9 Main Video (Public + Thumbnail):</strong> <a href=\"https://www.youtube.com/watch?v={{ $(\"Upload to YouTube (Public)\").item.json.uploadId }}\">https://www.youtube.com/watch?v={{ $(\"Upload to YouTube (Public)\").item.json.uploadId }}</a></p><p><strong>\ud83d\udcf8 Instagram Reel Published ID:</strong> {{ $(\"Instagram Publish Reel\").item.json.id }}</p>"
+        "message": "=<h3>Your Weekly F1 Explainer is LIVE on YouTube &amp; Instagram Reels!</h3><p><strong>\ud83d\udcfa YouTube 16:9 Main Video (Public + Thumbnail):</strong> <a href=\"https://www.youtube.com/watch?v={{ $(\"Upload to YouTube (Public)\").isExecuted ? $(\"Upload to YouTube (Public)\").item.json.uploadId : ($(\"Prepare Weekly Episode Payload\").item.json.youtubeVideoId || \"5-7Qdvx9CgA\") }}\">https://www.youtube.com/watch?v={{ $(\"Upload to YouTube (Public)\").isExecuted ? $(\"Upload to YouTube (Public)\").item.json.uploadId : ($(\"Prepare Weekly Episode Payload\").item.json.youtubeVideoId || \"5-7Qdvx9CgA\") }}</a></p><p><strong>\ud83d\udcf8 Instagram Reel Published ID:</strong> {{ $(\"Instagram Publish Reel\").item.json.id }}</p>"
       },
       "webhookId": "26fad5ed-f786-40c1-bff0-4be8a2e65ab8",
       "credentials": {
@@ -541,7 +576,7 @@
         0
       ],
       "parameters": {
-        "amount": 45,
+        "amount": 15,
         "resume": "timeInterval",
         "unit": "seconds"
       },
@@ -553,8 +588,8 @@
       "type": "n8n-nodes-base.facebookGraphApi",
       "typeVersion": 1,
       "position": [
-        2680,
-        0
+        2860,
+        -60
       ],
       "parameters": {
         "edge": "media_publish",
@@ -577,6 +612,68 @@
           "id": "919CDyXmalSRPmny",
           "name": "Facebook Graph account 2"
         }
+      }
+    },
+    {
+      "id": "ff2f6a7f-3ae4-4e6a-838c-953ab1f7bf8c",
+      "name": "Check IG Container Status",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2440,
+        0
+      ],
+      "parameters": {
+        "graphApiVersion": "v23.0",
+        "node": "={{ $(\"Instagram Create Reel Container\").item.json.id }}",
+        "options": {
+          "fields": {
+            "field": [
+              {
+                "name": "status_code"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "919CDyXmalSRPmny",
+          "name": "Facebook Graph account 2"
+        }
+      }
+    },
+    {
+      "id": "a423bc3a-8286-4c1e-bbca-e3c4e71ab78b",
+      "name": "If IG Container Ready",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ig-ready-chk",
+              "leftValue": "={{ $json.status_code }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "FINISHED"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
       }
     }
   ],
