@@ -4,8 +4,8 @@
   "active": true,
   "publicationStatus": {
     "status": "published",
-    "versionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
-    "liveVersionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
+    "versionId": "9f467015-4623-4cdf-9ba0-756d3b75d848",
+    "liveVersionId": "9f467015-4623-4cdf-9ba0-756d3b75d848",
     "pendingVersionId": null,
     "triggers": [
       {
@@ -47,12 +47,12 @@
     "errorMessage": null
   },
   "isArchived": false,
-  "versionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
-  "activeVersionId": "8acca775-9a01-425e-8b0c-ac155a9197e8",
+  "versionId": "9f467015-4623-4cdf-9ba0-756d3b75d848",
+  "activeVersionId": "9f467015-4623-4cdf-9ba0-756d3b75d848",
   "triggerCount": 1,
   "nodeCount": 54,
   "createdAt": "2025-11-04T05:31:00.528Z",
-  "updatedAt": "2026-12-19T19:52:09.514Z",
+  "updatedAt": "2026-12-24T03:44:55.638Z",
   "settings": {
     "availableInMCP": true,
     "timezone": "America/Los_Angeles"
@@ -279,17 +279,6 @@
         [
           {
             "node": "Wait Render",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Email": {
-      "main": [
-        [
-          {
-            "node": "Send Email",
             "type": "main",
             "index": 0
           }
@@ -594,12 +583,12 @@
             "index": 0
           },
           {
-            "node": "Split for Sheets1",
+            "node": "ElevenLabs NFL Voiceover",
             "type": "main",
             "index": 0
           },
           {
-            "node": "ElevenLabs NFL Voiceover",
+            "node": "Split for Sheets1",
             "type": "main",
             "index": 0
           }
@@ -643,6 +632,11 @@
       "main": [
         [
           {
+            "node": "IG Create",
+            "type": "main",
+            "index": 0
+          },
+          {
             "node": "Upload YouTube",
             "type": "main",
             "index": 0
@@ -666,6 +660,17 @@
         [
           {
             "node": "Build Creatomate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Email": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
             "type": "main",
             "index": 0
           }
@@ -1274,6 +1279,14 @@
               {
                 "name": "media_type",
                 "value": "REELS"
+              },
+              {
+                "name": "share_to_feed",
+                "value": "true"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $('Adapt Winner Predictions').first().json.igCaption }}"
               }
             ]
           }
@@ -1386,10 +1399,6 @@
               {
                 "name": "creation_id",
                 "value": "={{ $json.id }}"
-              },
-              {
-                "name": "caption",
-                "value": "={{ $('Adapt Winner Predictions').first().json.igCaption }}"
               }
             ]
           }
